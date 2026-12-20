@@ -3,6 +3,6 @@ bibentry(
   title = "fieldborders: Agricultural Field Boundaries from Sentinel-2 Time Series",
   author = c(person("Ehsan", "Rahimi"), person("Chuleui", "Jung")),
   year = "2026",
-  note = "R package version 1.0.0",
+  note = paste("R package version", meta$Version),
   url = "https://github.com/ehsanrahimi666/fieldborders"
 )

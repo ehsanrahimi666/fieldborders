@@ -27,8 +27,8 @@ Floods \code{elev} from the markers in order of increasing value (4-connectivity
 e <- outer(1:20, 1:20, function(i, j) as.numeric(j == 10))
 mk <- matrix(0L, 20, 20); mk[10, 5] <- 1L; mk[10, 15] <- 2L
 table(fb_watershed(e, mk))
-# fields of the Washington example: seeds inside fields, flooding of the edge map
-maps <- fb_tbc_maps(fb_example_stack("washington"), fb_model_pretrained())
+# fields of the California example: seeds inside fields, flooding of the edge map
+maps <- fb_tbc_maps(fb_example_stack("california"), fb_model_pretrained())
 E <- terra::as.matrix(maps[["edge"]], wide = TRUE)
 F <- terra::as.matrix(maps[["cropland"]], wide = TRUE)
 seeds <- fb_components(F > 0.7 & E < 0.3)

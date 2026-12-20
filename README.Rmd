@@ -16,7 +16,6 @@ options(width = 100)
 [![R-CMD-check](https://github.com/ehsanrahimi666/fieldborders/actions/workflows/R-CMD-check.yaml/badge.svg)](https://github.com/ehsanrahimi666/fieldborders/actions/workflows/R-CMD-check.yaml)
 [![pkgdown](https://github.com/ehsanrahimi666/fieldborders/actions/workflows/pkgdown.yaml/badge.svg)](https://ehsanrahimi666.github.io/fieldborders/)
 [![License: GPL v3](https://img.shields.io/badge/License-GPLv3-blue.svg)](https://www.gnu.org/licenses/gpl-3.0)
-[![tests](https://img.shields.io/badge/tests-100%20passing-brightgreen.svg)](tests/testthat)
 <!-- badges: end -->
 
 **Agricultural field boundaries from Sentinel-2 time series**
@@ -33,7 +32,7 @@ watershed. It needs no deep network and no GPU, ships pretrained models, and can
 fuse the Fields of The World (FTW) PRUE deep models in R. Results come as rasters and
 polygons, scored with the object metric of the FTW benchmark.
 
-![From a year of Sentinel-2 images to fields: Columbia Basin, Washington](man/figures/README-overview.png)
+![From a year of Sentinel-2 images to fields: Columbia Basin, Washington](https://raw.githubusercontent.com/ehsanrahimi666/fieldborders/main/man/figures/README-overview.png)
 
 ## Installation
 
@@ -47,27 +46,25 @@ remotes::install_github("ehsanrahimi666/fieldborders")
 
 Optional packages: `rstac` to download Sentinel-2 (`fb_s2_monthly()`), `torch` to run the
 PRUE deep model (`fb_prue_predict()`; after installing it, run `torch::install_torch()`
-once), `svid` for published spectral indices as candidate features
-(`remotes::install_github("ehsanrahimi666/_SVID")`), and `patchwork` for the multi-panel
-figures of the articles.
+once), and `patchwork` for the multi-panel figures of the articles.
 
 ## Quick start (runs as-is, no files needed)
 
 ```{r quickstart}
 library(fieldborders)
 
-s <- fb_example_stack("washington")   # 11 monthly Sentinel-2 scenes, 10 bands, about 5 m
+s <- fb_example_stack("california")   # 6 monthly Sentinel-2 scenes, 10 bands, about 5 m
 res <- fb_fields(s)                   # pretrained model: maps, field objects, polygons
 res$polygons
 ```
 
 ```{r quickstart-plot, fig.width = 5, fig.height = 5.6, out.width = "55%", fig.alt = "Delineated fields over a Sentinel-2 image"}
-fb_plot_fields(res$fields, s, date = 7)
+fb_plot_fields(res$fields, s, date = "2024-07-27")
 ```
 
 ## How it works
 
-![The workflow and its functions](man/figures/README-workflow.png)
+![The workflow and its functions](https://raw.githubusercontent.com/ehsanrahimi666/fieldborders/main/man/figures/README-workflow.png)
 
 1. **Border contrast.** For pixel pairs that straddle the border between two reference
    fields and pairs inside one field, every band and normalised difference is compared
@@ -88,8 +85,9 @@ fb_plot_fields(res$fields, s, date = 7)
 
 ## Example 1: four landscapes
 
-The package ships about 1 km windows of four agricultural landscapes, none of them used to
-fit or tune the pretrained models.
+The package comes with about 1 km windows of four agricultural landscapes, none of them used
+to fit or tune the pretrained models; the California window is installed with the package
+and the others are downloaded on first use.
 
 ```{r landscapes, eval = FALSE}
 for (nm in fb_example_names()) {
@@ -100,7 +98,7 @@ for (nm in fb_example_names()) {
 }
 ```
 
-![Delineated fields in four landscapes](man/figures/README-landscapes.png)
+![Delineated fields in four landscapes](https://raw.githubusercontent.com/ehsanrahimi666/fieldborders/main/man/figures/README-landscapes.png)
 
 ## Example 2: accuracy against reference fields
 
@@ -127,7 +125,7 @@ fused <- fb_fuse(fb_tbc_maps(s, m), dl, fb_model_pretrained("general", "fusion")
 fb_plot_maps(fused)
 ```
 
-![Edge maps of PRUE B3, TBC and their fusion, and the accuracy of the fields obtained from each](man/figures/README-fusion.png)
+![Edge maps of PRUE B3, TBC and their fusion, and the accuracy of the fields obtained from each](https://raw.githubusercontent.com/ehsanrahimi666/fieldborders/main/man/figures/README-fusion.png)
 
 ## Example 4: which features show the borders?
 
@@ -136,7 +134,7 @@ rk <- fb_rank_contrast(s, ref, n_pairs = 4000)
 fb_plot_ranking(rk, n = 20, selected = fb_select_features(rk, k = 8))
 ```
 
-<img src="man/figures/README-ranking.png" width="70%" alt="Features ranked by the AUC of their temporal contrast across field borders" />
+<img src="https://raw.githubusercontent.com/ehsanrahimi666/fieldborders/main/man/figures/README-ranking.png" width="70%" alt="Features ranked by the AUC of their temporal contrast across field borders" />
 
 ## Example 5: your own area
 
@@ -149,14 +147,16 @@ sf::st_write(res$polygons, "jovein_fields.gpkg")
 
 `fb_s2_monthly()` searches Microsoft Planetary Computer for Sentinel-2 Level-2A scenes,
 keeps the clearest scene of each month and resamples it to a common grid. See
-`vignette("new-area")` for the full example, with the deep model.
+the article [Map a new area from Sentinel-2](https://ehsanrahimi666.github.io/fieldborders/articles/new-area.html)
+for the full example, with the deep model.
 
 ## Example 6: fields around the world
 
 The pretrained model, applied without local training to one season of monthly scenes of
-about 1.6 km boxes in six farming regions (code in `vignette("gallery")`):
+about 1.6 km boxes in six farming regions (code in the article
+[Gallery](https://ehsanrahimi666.github.io/fieldborders/articles/gallery.html)):
 
-![Fields delineated by the pretrained model in six farming regions](man/figures/README-gallery.png)
+![Fields delineated by the pretrained model in six farming regions](https://raw.githubusercontent.com/ehsanrahimi666/fieldborders/main/man/figures/README-gallery.png)
 
 Large fields with different crops, and centre pivots, come out as separate objects;
 neighbouring fields with little contrast, and small plots such as those of Ludhiana, are
@@ -183,7 +183,8 @@ g <- function(region, method) sprintf("%.2f", pm$obj_f1[pm$model == "general" & 
 ```
 
 The method was validated on held-out test tiles in three regions, with the object metric
-of the FTW benchmark (details in `vignette("validation")`):
+of the FTW benchmark (details in the article
+[How accurate is it?](https://ehsanrahimi666.github.io/fieldborders/articles/validation.html)):
 
 - **California 2024** (54 test tiles, 3,696 reference fields): TBC without a deep model
   reached an object F1 of `r v("California", "TBC")`, against
@@ -211,7 +212,7 @@ wider grid, reached an object F1 of `r g("California", "TBC")` alone and
 `r g("Washington", "TBC")` and `r g("Washington", "TBC + PRUE B3")` on the Washington test
 tiles; it misses almost all fields smaller than 1 ha.
 
-![Object accuracy of field delineation methods on the test tiles of three regions](man/figures/README-validation.png)
+![Object accuracy of field delineation methods on the test tiles of three regions](https://raw.githubusercontent.com/ehsanrahimi666/fieldborders/main/man/figures/README-validation.png)
 
 ## Main functions
 
@@ -221,7 +222,7 @@ tiles; it misses almost all fields smaller than 1 ha.
 | `fb_stack()`, `fb_read_stack()`, `fb_write_stack()` | image time series from rasters or files |
 | `fb_reference()` | reference raster (field, boundary, background) from polygons |
 | `fb_rank_contrast()`, `fb_select_features()` | rank and select features by border contrast |
-| `fb_feature_set()` | candidate features: bands, normalised differences, `svid` indices |
+| `fb_feature_set()` | candidate features: bands and normalised differences |
 | `fb_train()`, `fb_model_pretrained()` | TBC models: train your own or use the pretrained ones |
 | `fb_tbc_maps()` | edge and cropland probability maps |
 | `fb_prue_predict()`, `fb_read_probabilities()` | FTW PRUE deep model in R, or its saved output |
@@ -232,9 +233,9 @@ tiles; it misses almost all fields smaller than 1 ha.
 | `fb_evaluate()`, `fb_accuracy()`, `fb_bootstrap()` | FTW object metric, rates and paired bootstrap |
 | `fb_plot_rgb()`, `fb_plot_maps()`, `fb_plot_fields()`, `fb_plot_ranking()`, `fb_plot_accuracy()` | maps and graphs |
 
-## Bundled data
+## Example data
 
-`inst/extdata/<name>`, read with `fb_example_stack()` and `fb_example_files()`:
+Read with `fb_example_stack()` and `fb_example_files()`:
 
 | Name | Area | Season | Reference fields |
 |---|---|---|---|
@@ -245,20 +246,24 @@ tiles; it misses almost all fields smaller than 1 ha.
 
 Each holds monthly Sentinel-2 scenes (ten bands) with clear-sky masks, the PRUE B3 output
 for the window and, except for Brazil, the FTW global field map of the same year
-(CC-BY-4.0). Contains modified Copernicus Sentinel data 2019, 2020 and 2024.
+(CC-BY-4.0). The California window is installed with the package with the scenes of the
+odd months; the full series of all four windows, and the TorchScript file of the PRUE B3
+model, are kept in a Zenodo record (<https://doi.org/10.5281/zenodo.25435049>) and
+downloaded into `fb_cache_dir()` on first use. Contains modified Copernicus Sentinel data
+2019, 2020 and 2024.
 
 ## Getting help
 
 - Help for a function: `?fb_delineate`
-- Articles: `vignette("fieldborders")`, `vignette("training")`, `vignette("new-area")`,
-  `vignette("gallery")`, `vignette("validation")`, also on the documentation site
+- Introduction: `vignette("fieldborders")`; further articles on the
+  [documentation site](https://ehsanrahimi666.github.io/fieldborders/articles/)
 - Reference manual: `manual/fieldborders-manual.pdf`
 - Questions and bug reports: <https://github.com/ehsanrahimi666/fieldborders/issues>
 
 ## Citation
 
 Rahimi, E. & Jung, C. (2026) fieldborders: agricultural field boundaries from Sentinel-2
-time series. R package version 1.0.0. <https://github.com/ehsanrahimi666/fieldborders>
+time series. R package version 1.1.0. <https://github.com/ehsanrahimi666/fieldborders>
 
 The PRUE models are those of the Fields of The World project (Kerner et al., 2025,
 <https://doi.org/10.1609/aaai.v39i27.35034>).

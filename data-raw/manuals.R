@@ -1,5 +1,5 @@
-# Reference manual and tutorial of the package (manual/): the help pages through R CMD Rd2pdf, and the five
-# articles (vignettes) knitted into one PDF with pandoc and XeLaTeX. Needs the installed package, LaTeX and
+# Reference manual and tutorial of the package (manual/): the help pages through R CMD Rd2pdf, and the vignette
+# and the four articles knitted into one PDF with pandoc and XeLaTeX. Needs the installed package, LaTeX and
 # the packages used by the articles. Run from the package source folder:  Rscript data-raw/manuals.R
 dir.create("manual", showWarnings = FALSE)
 
@@ -13,7 +13,7 @@ if (st != 0) stop("Rd2pdf failed")
 articles <- c("fieldborders", "training", "new-area", "gallery", "validation")
 work <- Sys.getenv("FB_TUTORIAL_DIR", tempfile("tutorial"))   # set FB_TUTORIAL_DIR to keep the LaTeX files
 dir.create(work, showWarnings = FALSE, recursive = TRUE)
-file.copy(file.path("vignettes", "figures"), work, recursive = TRUE)
+file.copy(file.path("vignettes", "articles", "figures"), work, recursive = TRUE)
 header <- c(
   "---",
   'title: "fieldborders: agricultural field boundaries from Sentinel-2 time series"',
@@ -40,7 +40,9 @@ header <- c(
   "---",
   "")
 body <- unlist(lapply(articles, function(a) {
-  x <- readLines(file.path("vignettes", paste0(a, ".Rmd")), encoding = "UTF-8")
+  f <- file.path("vignettes", paste0(a, ".Rmd"))
+  if (!file.exists(f)) f <- file.path("vignettes", "articles", paste0(a, ".Rmd"))
+  x <- readLines(f, encoding = "UTF-8")
   yaml_end <- which(x == "---")[2]
   title <- sub('^title: "(.*)"$', "\\1", grep("^title:", x[seq_len(yaml_end)], value = TRUE))
   x <- x[-seq_len(yaml_end)]

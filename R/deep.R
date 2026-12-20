@@ -21,12 +21,13 @@ fb_read_probabilities <- function(x, layers = c("background", "field", "boundary
 #'
 #' Downloads the Fields of The World PRUE EfficientNet-B3 model trained on CC-BY data
 #' (release v3.1), exported to TorchScript so that it runs with the R `torch` package
-#' without Python. The file (about 54 MB) is cached and verified by its MD5 checksum
-#' (SHA-256 9bd353b83826e84ab7c55173e9399674c778c729bf25075e2ca2d977ea33e876).
+#' without Python. The file (about 54 MB) is kept in the cache directory of the package
+#' ([fb_cache_dir()]) and verified by its MD5 checksum (SHA-256
+#' 9bd353b83826e84ab7c55173e9399674c778c729bf25075e2ca2d977ea33e876).
 #'
-#' @param dir Cache directory.
-#' @param url Download address of the TorchScript file (by default the release asset of
-#'   the package on GitHub).
+#' @param dir Directory of the model file.
+#' @param url Download address of the TorchScript file (by default the file in the Zenodo
+#'   record of the package data).
 #' @param overwrite Download again even if a verified copy exists.
 #' @return Path of the model file.
 #' @references Kerner, H. et al. (2025) Fields of The World: a machine learning benchmark
@@ -39,25 +40,10 @@ fb_read_probabilities <- function(x, layers = c("background", "field", "boundary
 #' f
 #' }
 #' @export
-fb_prue_download <- function(dir = tools::R_user_dir("fieldborders", "cache"), url = prue_url,
+fb_prue_download <- function(dir = fb_cache_dir(), url = asset_url("prue_b3_ccby_torchscript.pt"),
                              overwrite = FALSE) {
-  dir.create(dir, recursive = TRUE, showWarnings = FALSE)
-  f <- file.path(dir, basename(url))
-  if (!overwrite && file.exists(f) && identical(unname(tools::md5sum(f)), prue_md5)) return(f)
-  old <- options(timeout = max(600, getOption("timeout")))
-  on.exit(options(old))
-  utils::download.file(url, f, mode = "wb", quiet = FALSE)
-  if (!identical(unname(tools::md5sum(f)), prue_md5)) {
-    unlink(f)
-    stop("the downloaded model is incomplete or altered (MD5 checksum differs); try again")
-  }
-  f
+  fetch_asset("prue_b3_ccby_torchscript.pt", dir = dir, url = url, overwrite = overwrite)
 }
-
-# MD5 checksum and download address of the TorchScript export of PRUE EfficientNet-B3 (CC-BY, v3.1)
-prue_md5 <- "259cdd3c1fc5c184b7f564c9901f0056"
-prue_url <- paste0("https://github.com/ehsanrahimi666/fieldborders/releases/download/v1.0.0/",
-                   "prue_b3_ccby_torchscript.pt")
 
 #' Run the PRUE deep model on a stack
 #'
@@ -82,12 +68,11 @@ prue_url <- paste0("https://github.com/ehsanrahimi666/fieldborders/releases/down
 #' @param device `"cpu"` or `"cuda"`.
 #' @return A `SpatRaster` with layers `background`, `field` and `boundary`.
 #' @examples
-#' \donttest{
-#' if (requireNamespace("torch", quietly = TRUE) && torch::torch_is_installed()) {
-#'   s <- fb_example_stack("california")
-#'   p <- fb_prue_predict(s, months = c(3, 7))     # downloads the model on first use
-#'   fb_plot_maps(p)
-#' }
+#' \dontrun{
+#' # needs the torch package with LibTorch; downloads the model (about 54 MB) on first use
+#' s <- fb_example_stack("california")
+#' p <- fb_prue_predict(s, months = c(3, 7))
+#' fb_plot_maps(p)
 #' }
 #' @export
 fb_prue_predict <- function(stack, months = c(3, 7), model = fb_prue_download(), window = 256L, stride = 128L,

@@ -10,8 +10,8 @@
 #' m <- matrix(c(1, 1, 0, 0, 0, 1, 1, 0, 1), 3)
 #' fb_components(m > 0)
 #' fb_components(m > 0, connectivity = 8)
-#' # cropland patches of the Washington example
-#' maps <- fb_tbc_maps(fb_example_stack("washington"), fb_model_pretrained())
+#' # cropland patches of the California example
+#' maps <- fb_tbc_maps(fb_example_stack("california"), fb_model_pretrained())
 #' crop <- terra::as.matrix(maps[["cropland"]], wide = TRUE) > 0.5
 #' max(fb_components(crop))
 #' @export
@@ -36,8 +36,8 @@ fb_components <- function(x, connectivity = 4L) {
 #' e <- outer(1:20, 1:20, function(i, j) as.numeric(j == 10))
 #' mk <- matrix(0L, 20, 20); mk[10, 5] <- 1L; mk[10, 15] <- 2L
 #' table(fb_watershed(e, mk))
-#' # fields of the Washington example: seeds inside fields, flooding of the edge map
-#' maps <- fb_tbc_maps(fb_example_stack("washington"), fb_model_pretrained())
+#' # fields of the California example: seeds inside fields, flooding of the edge map
+#' maps <- fb_tbc_maps(fb_example_stack("california"), fb_model_pretrained())
 #' E <- terra::as.matrix(maps[["edge"]], wide = TRUE)
 #' F <- terra::as.matrix(maps[["cropland"]], wide = TRUE)
 #' seeds <- fb_components(F > 0.7 & E < 0.3)
@@ -65,8 +65,8 @@ fb_watershed <- function(elev, markers, mask = NULL, lines = FALSE) {
 #' @examples
 #' lab <- matrix(rep(1:2, each = 50), 10, 10)
 #' table(fb_finalise(lab, lab > 0))
-#' # watershed basins of the Washington example turned into separate objects
-#' maps <- fb_tbc_maps(fb_example_stack("washington"), fb_model_pretrained())
+#' # watershed basins of the California example turned into separate objects
+#' maps <- fb_tbc_maps(fb_example_stack("california"), fb_model_pretrained())
 #' E <- terra::as.matrix(maps[["edge"]], wide = TRUE)
 #' F <- terra::as.matrix(maps[["cropland"]], wide = TRUE)
 #' ws <- fb_watershed(E, fb_components(F > 0.7 & E < 0.3), mask = F > 0.5)

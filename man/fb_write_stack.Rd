@@ -14,11 +14,13 @@ fb_write_stack(x, dir, prefix = "s2")
 \item{prefix}{File name prefix.}
 }
 \value{
-Invisibly, a data frame with the date and the image and mask paths.
+Invisibly, a data frame with the date, the image and mask paths and, where
+known, the scene identifiers.
 }
 \description{
 Writes one GeoTIFF per date (bands in order, unsigned 16-bit when the stack holds
-digital numbers), one clear-mask GeoTIFF per date, and an index table.
+digital numbers), one clear-mask GeoTIFF per date, and an index table. For stacks from
+\code{\link[=fb_s2_monthly]{fb_s2_monthly()}}, the index also holds the scene identifiers (column \code{item}).
 }
 \examples{
 s <- fb_example_stack("california")

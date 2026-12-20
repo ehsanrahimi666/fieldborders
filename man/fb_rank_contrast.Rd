@@ -40,8 +40,7 @@ in different fields) and inside fields (within pairs), every candidate feature i
 summarised by the temporal maximum and mean, over dates clear at both ends, of
 \verb{log(|f(p) - f(q)| + 1e-4)}. Features are ranked by the area under the ROC curve (AUC)
 with which the temporal maximum separates across from within pairs, averaged over
-strata. This extends the class-separability screening of spectral indices (as in the
-\code{svid} package) from classes to field borders.
+strata.
 }
 \examples{
 s <- fb_example_stack("california")

@@ -1,3 +1,22 @@
+# fieldborders 1.1.0
+
+* The California example is installed with the scenes of the odd months. The full monthly
+  series of the four example windows and the TorchScript file of the PRUE B3 model are kept
+  in a Zenodo record and downloaded on first use (`fb_example_files()`,
+  `fb_prue_download()`) into the cache directory of the package (`fb_cache_dir()`;
+  `fb_cache_clear()` deletes it).
+* `fb_feature_set()` returns the bands and their normalised differences; the arguments `set`
+  and `grammar`, which added indices from the svid package, were removed. Further features
+  can be added as rows with an expression in the band names.
+* `fb_s2_monthly()` writes each month to disk as soon as it is read (into `dir`, or else a
+  temporary folder), so that the memory it needs no longer grows with the number of months;
+  larger areas can therefore be downloaded.
+* `fb_write_stack()` writes the scene identifiers of stacks from `fb_s2_monthly()` to the
+  index table.
+* Functions with a `seed` argument restore the random number stream of the session on exit.
+* The examples use the installed California window. The articles on training, mapping a new
+  area, the gallery and the validation are on the documentation site.
+
 # fieldborders 1.0.0
 
 * First public release.

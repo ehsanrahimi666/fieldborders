@@ -19,11 +19,11 @@
 #'   (`SpatRaster` or `NULL`), `dates`, `bands` and `scale`.
 #' @seealso [fb_read_stack()], [fb_s2_monthly()], [fb_example_stack()]
 #' @examples
-#' # two dates of the California example, ten bands each, read with terra
+#' # the March and July scenes of the California example, ten bands each, read with terra
 #' f <- fb_example_files("california")
-#' r <- terra::rast(f$images[c(3, 7)])
-#' s <- fb_stack(r, dates = f$dates[c(3, 7)], bands = fb_example_bands(),
-#'               clear = terra::rast(f$clear[c(3, 7)]))
+#' r <- terra::rast(f$images[c(2, 4)])
+#' s <- fb_stack(r, dates = f$dates[c(2, 4)], bands = fb_example_bands(),
+#'               clear = terra::rast(f$clear[c(2, 4)]))
 #' s
 #' fb_dates(s)
 #' @export
@@ -78,12 +78,14 @@ fb_read_stack <- function(files, bands, dates = NULL, clear = NULL, scale = 1000
 #' Write an image time-series stack to files
 #'
 #' Writes one GeoTIFF per date (bands in order, unsigned 16-bit when the stack holds
-#' digital numbers), one clear-mask GeoTIFF per date, and an index table.
+#' digital numbers), one clear-mask GeoTIFF per date, and an index table. For stacks from
+#' [fb_s2_monthly()], the index also holds the scene identifiers (column `item`).
 #'
 #' @param x An `fb_stack`.
 #' @param dir Output directory (created if needed).
 #' @param prefix File name prefix.
-#' @return Invisibly, a data frame with the date and the image and mask paths.
+#' @return Invisibly, a data frame with the date, the image and mask paths and, where
+#'   known, the scene identifiers.
 #' @examples
 #' s <- fb_example_stack("california")
 #' d <- file.path(tempdir(), "stack")
@@ -106,6 +108,8 @@ fb_write_stack <- function(x, dir, prefix = "s2") {
     terra::writeRaster(cl, fc, overwrite = TRUE, datatype = "INT1U", gdal = "COMPRESS=DEFLATE")
     idx$clear[k] <- fc
   }
+  items <- attr(x, "items")
+  if (length(items) == length(x$dates)) idx$item <- items
   utils::write.csv(idx, file.path(dir, paste0(prefix, "_index.csv")), row.names = FALSE)
   invisible(idx)
 }
@@ -138,7 +142,10 @@ fb_subset_dates <- function(x, dates) {
   if (!length(k)) stop("no dates selected")
   nb <- length(x$bands)
   lay <- unlist(lapply(k, function(i) ((i - 1) * nb + 1):(i * nb)))
-  fb_stack(x$data[[lay]], x$dates[k], x$bands, if (is.null(x$clear)) NULL else x$clear[[k]], x$scale)
+  out <- fb_stack(x$data[[lay]], x$dates[k], x$bands, if (is.null(x$clear)) NULL else x$clear[[k]], x$scale)
+  items <- attr(x, "items")
+  if (length(items) == length(x$dates)) attr(out, "items") <- items[k]
+  out
 }
 
 #' @export

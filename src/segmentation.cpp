@@ -29,7 +29,7 @@ struct HeapCmp {
 }  // namespace
 
 // Connected components of pixels that share the same positive value.
-// [[Rcpp::export(name = ".cc_label_cpp")]]
+// [[Rcpp::export(name = ".cc_label_cpp", rng = false)]]
 IntegerMatrix cc_label_cpp(IntegerMatrix x, int connectivity) {
   const int nr = x.nrow(), nc = x.ncol();
   IntegerMatrix out(nr, nc);
@@ -65,7 +65,7 @@ IntegerMatrix cc_label_cpp(IntegerMatrix x, int connectivity) {
 // Marker-controlled watershed by priority flooding (4-connectivity).
 // Pixels outside `mask` stay 0. With `lines`, a pixel reached from one basin that
 // touches another basin becomes a separating line (0).
-// [[Rcpp::export(name = ".watershed_cpp")]]
+// [[Rcpp::export(name = ".watershed_cpp", rng = false)]]
 IntegerMatrix watershed_cpp(NumericMatrix elev, IntegerMatrix markers, LogicalMatrix mask, bool lines) {
   const int nr = elev.nrow(), nc = elev.ncol(), n = nr * nc;
   if (markers.nrow() != nr || markers.ncol() != nc || mask.nrow() != nr || mask.ncol() != nc)
@@ -125,7 +125,7 @@ IntegerMatrix watershed_cpp(NumericMatrix elev, IntegerMatrix markers, LogicalMa
 // Region adjacency from direct 4-adjacency of different positive labels.
 // Returns label pairs (a < b) and the 1-based indices of pixels on both sides of
 // their shared border.
-// [[Rcpp::export(name = ".rag_cpp")]]
+// [[Rcpp::export(name = ".rag_cpp", rng = false)]]
 List rag_cpp(IntegerMatrix lab) {
   const int nr = lab.nrow(), nc = lab.ncol();
   std::map<std::pair<int, int>, std::vector<int>> border;
@@ -172,7 +172,7 @@ List rag_cpp(IntegerMatrix lab) {
 // all four neighbours carry its own label (closes cracks inside one object). Then
 // insert one-pixel separating lines wherever two different labels touch (the pixel
 // with the larger label is cleared), so objects are 4-separated.
-// [[Rcpp::export(name = ".finalise_objects_cpp")]]
+// [[Rcpp::export(name = ".finalise_objects_cpp", rng = false)]]
 IntegerMatrix finalise_objects_cpp(IntegerMatrix lab, LogicalMatrix keep) {
   const int nr = lab.nrow(), nc = lab.ncol();
   IntegerMatrix out(nr, nc);

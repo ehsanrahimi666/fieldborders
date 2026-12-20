@@ -5,16 +5,16 @@
 \title{Download the PRUE deep model for R}
 \usage{
 fb_prue_download(
-  dir = tools::R_user_dir("fieldborders", "cache"),
-  url = prue_url,
+  dir = fb_cache_dir(),
+  url = asset_url("prue_b3_ccby_torchscript.pt"),
   overwrite = FALSE
 )
 }
 \arguments{
-\item{dir}{Cache directory.}
+\item{dir}{Directory of the model file.}
 
-\item{url}{Download address of the TorchScript file (by default the release asset of
-the package on GitHub).}
+\item{url}{Download address of the TorchScript file (by default the file in the Zenodo
+record of the package data).}
 
 \item{overwrite}{Download again even if a verified copy exists.}
 }
@@ -24,8 +24,9 @@ Path of the model file.
 \description{
 Downloads the Fields of The World PRUE EfficientNet-B3 model trained on CC-BY data
 (release v3.1), exported to TorchScript so that it runs with the R \code{torch} package
-without Python. The file (about 54 MB) is cached and verified by its MD5 checksum
-(SHA-256 9bd353b83826e84ab7c55173e9399674c778c729bf25075e2ca2d977ea33e876).
+without Python. The file (about 54 MB) is kept in the cache directory of the package
+(\code{\link[=fb_cache_dir]{fb_cache_dir()}}) and verified by its MD5 checksum (SHA-256
+9bd353b83826e84ab7c55173e9399674c778c729bf25075e2ca2d977ea33e876).
 }
 \examples{
 \dontrun{

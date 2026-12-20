@@ -15,7 +15,6 @@ IntegerMatrix cc_label_cpp(IntegerMatrix x, int connectivity);
 RcppExport SEXP _fieldborders_cc_label_cpp(SEXP xSEXP, SEXP connectivitySEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
-    Rcpp::RNGScope rcpp_rngScope_gen;
     Rcpp::traits::input_parameter< IntegerMatrix >::type x(xSEXP);
     Rcpp::traits::input_parameter< int >::type connectivity(connectivitySEXP);
     rcpp_result_gen = Rcpp::wrap(cc_label_cpp(x, connectivity));
@@ -27,7 +26,6 @@ IntegerMatrix watershed_cpp(NumericMatrix elev, IntegerMatrix markers, LogicalMa
 RcppExport SEXP _fieldborders_watershed_cpp(SEXP elevSEXP, SEXP markersSEXP, SEXP maskSEXP, SEXP linesSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
-    Rcpp::RNGScope rcpp_rngScope_gen;
     Rcpp::traits::input_parameter< NumericMatrix >::type elev(elevSEXP);
     Rcpp::traits::input_parameter< IntegerMatrix >::type markers(markersSEXP);
     Rcpp::traits::input_parameter< LogicalMatrix >::type mask(maskSEXP);
@@ -41,7 +39,6 @@ List rag_cpp(IntegerMatrix lab);
 RcppExport SEXP _fieldborders_rag_cpp(SEXP labSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
-    Rcpp::RNGScope rcpp_rngScope_gen;
     Rcpp::traits::input_parameter< IntegerMatrix >::type lab(labSEXP);
     rcpp_result_gen = Rcpp::wrap(rag_cpp(lab));
     return rcpp_result_gen;
@@ -52,7 +49,6 @@ IntegerMatrix finalise_objects_cpp(IntegerMatrix lab, LogicalMatrix keep);
 RcppExport SEXP _fieldborders_finalise_objects_cpp(SEXP labSEXP, SEXP keepSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
-    Rcpp::RNGScope rcpp_rngScope_gen;
     Rcpp::traits::input_parameter< IntegerMatrix >::type lab(labSEXP);
     Rcpp::traits::input_parameter< LogicalMatrix >::type keep(keepSEXP);
     rcpp_result_gen = Rcpp::wrap(finalise_objects_cpp(lab, keep));
@@ -64,7 +60,6 @@ NumericVector edge_map_cpp(NumericMatrix FT, LogicalMatrix CT, int nrow, int nco
 RcppExport SEXP _fieldborders_edge_map_cpp(SEXP FTSEXP, SEXP CTSEXP, SEXP nrowSEXP, SEXP ncolSEXP, SEXP KSEXP, SEXP betaSEXP, SEXP interceptSEXP, SEXP muSEXP, SEXP sdSEXP, SEXP epsSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
-    Rcpp::RNGScope rcpp_rngScope_gen;
     Rcpp::traits::input_parameter< NumericMatrix >::type FT(FTSEXP);
     Rcpp::traits::input_parameter< LogicalMatrix >::type CT(CTSEXP);
     Rcpp::traits::input_parameter< int >::type nrow(nrowSEXP);
@@ -84,7 +79,6 @@ NumericMatrix row_stats_cpp(NumericMatrix AT, NumericVector probs);
 RcppExport SEXP _fieldborders_row_stats_cpp(SEXP ATSEXP, SEXP probsSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
-    Rcpp::RNGScope rcpp_rngScope_gen;
     Rcpp::traits::input_parameter< NumericMatrix >::type AT(ATSEXP);
     Rcpp::traits::input_parameter< NumericVector >::type probs(probsSEXP);
     rcpp_result_gen = Rcpp::wrap(row_stats_cpp(AT, probs));

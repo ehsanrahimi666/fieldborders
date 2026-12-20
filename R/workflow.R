@@ -16,7 +16,7 @@
 #' @return A list with `maps` (edge and cropland), `fields` (field objects) and, if
 #'   requested, `polygons` (`sf`).
 #' @examples
-#' s <- fb_example_stack("moghan")
+#' s <- fb_example_stack("california")
 #' res <- fb_fields(s)
 #' res$polygons
 #' fb_plot_fields(res$fields, s)

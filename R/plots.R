@@ -54,9 +54,9 @@ rgb_image <- function(stack, date, bands, stretch, max_cells) {
 #' @param max_cells Images with more cells are averaged in blocks for display.
 #' @return A `ggplot` object; `sf` layers can be added with `ggplot2::geom_sf()`.
 #' @examples
-#' fb_plot_rgb(fb_example_stack("california"), date = 7)
+#' fb_plot_rgb(fb_example_stack("california"), date = "2024-07-27")
 #' # false colour: near infrared, red, green
-#' fb_plot_rgb(fb_example_stack("washington"), date = 7, bands = c("B08", "B04", "B03"))
+#' fb_plot_rgb(fb_example_stack("california"), date = "2024-07-27", bands = c("B08", "B04", "B03"))
 #' @export
 fb_plot_rgb <- function(stack, date = NULL, bands = c("B04", "B03", "B02"), stretch = c(0.02, 0.98), title = NULL,
                         max_cells = 1e6) {
@@ -111,7 +111,7 @@ map_fixed <- function(r) {
 #' @examples
 #' maps <- fb_tbc_maps(fb_example_stack("california"), fb_model_pretrained("california"))
 #' fb_plot_maps(maps)
-#' fb_plot_maps(fb_read_probabilities(fb_example_files("brazil")$prue), palette = "viridis")
+#' fb_plot_maps(fb_read_probabilities(fb_example_files("california")$prue), palette = "viridis")
 #' @export
 fb_plot_maps <- function(maps, layers = names(maps), palette = "magma", max_cells = 250000) {
   r <- display_raster(maps[[layers]], max_cells)
@@ -140,22 +140,20 @@ fb_plot_maps <- function(maps, layers = names(maps), palette = "magma", max_cell
 #' @param title Plot title.
 #' @return A `ggplot` object.
 #' @examples
-#' s <- fb_example_stack("moghan")
+#' s <- fb_example_stack("california")
 #' m <- fb_model_pretrained()
 #' fields <- fb_delineate(fb_tbc_maps(s, m), thresholds = m$thresholds)
-#' fb_plot_fields(fields, s, date = 7)
+#' fb_plot_fields(fields, s, date = "2024-07-27")
 #' # with reference fields (dashed)
-#' s2 <- fb_example_stack("california")
-#' f2 <- fb_delineate(fb_tbc_maps(s2, m), thresholds = m$thresholds)
 #' ref_poly <- sf::st_read(fb_example_files("california")$fields, quiet = TRUE)
-#' fb_plot_fields(f2, s2, date = 7, reference = ref_poly)
+#' fb_plot_fields(fields, s, date = "2024-07-27", reference = ref_poly)
 #' @export
 fb_plot_fields <- function(fields, stack = NULL, date = NULL, reference = NULL, colour = "#FFE14D", fill_alpha = 0.25,
                            title = NULL) {
   p <- if (inherits(fields, "SpatRaster")) fb_polygons(fields) else fields
   ttl <- if (is.null(title)) "Delineated fields" else title
   g <- if (!is.null(stack)) fb_plot_rgb(stack, date, title = ttl) else ggplot2::ggplot() + fb_theme() + ggplot2::labs(title = ttl)
-  set.seed(1)
+  local_seed(1L)
   fills <- grDevices::hcl(h = stats::runif(nrow(p), 0, 360), c = 70, l = 65)
   g <- g + ggplot2::geom_sf(data = p, fill = fills, alpha = fill_alpha, colour = colour, linewidth = 0.35, inherit.aes = FALSE)
   if (!is.null(reference)) {

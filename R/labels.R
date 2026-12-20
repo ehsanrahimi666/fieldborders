@@ -53,7 +53,7 @@ sample_pairs <- function(cls, inst, nrow, ncol, n_max, seed) {
     out[[length(out) + 1]] <- cbind(p = p[k], q = q[k], y = as.integer(across[k]))
   }
   pr <- do.call(rbind, out)
-  set.seed(seed)
+  local_seed(seed)
   keep <- unlist(lapply(c(1L, 0L), function(cl) {
     w <- which(pr[, "y"] == cl)
     if (length(w) > n_max) sort(w[sample.int(length(w), n_max)]) else w
@@ -63,7 +63,7 @@ sample_pairs <- function(cls, inst, nrow, ncol, n_max, seed) {
 
 # Field-interior (1) and background (0) pixels for the cropland model, up to n_max each.
 sample_pixels <- function(cls, n_max, seed) {
-  set.seed(seed)
+  local_seed(seed)
   idx <- unlist(lapply(c(1L, 0L), function(cl) {
     w <- which(cls == cl)
     if (length(w) > n_max) sort(w[sample.int(length(w), n_max)]) else w

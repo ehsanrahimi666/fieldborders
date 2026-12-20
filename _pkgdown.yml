@@ -54,4 +54,4 @@ reference:
 - title: Maps and plots
   contents: [fb_plot_rgb, fb_plot_maps, fb_plot_fields, fb_plot_ranking, fb_plot_accuracy, fb_theme]
 - title: Example data
-  contents: [fb_example_files, fb_example_stack, fb_example_bands, fb_example_names]
+  contents: [fb_example_files, fb_example_stack, fb_example_bands, fb_example_names, fb_cache_dir, fb_cache_clear]

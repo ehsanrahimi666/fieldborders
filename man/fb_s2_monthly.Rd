@@ -46,7 +46,8 @@ snow as invalid.}
 
 \item{stac_url, collection}{STAC API and collection.}
 
-\item{dir}{Optional directory where the stack is written (\code{\link[=fb_write_stack]{fb_write_stack()}}).}
+\item{dir}{Optional directory where the stack is written, as by \code{\link[=fb_write_stack]{fb_write_stack()}};
+otherwise the images are kept in a temporary folder of the session.}
 
 \item{verbose}{Print progress.}
 }

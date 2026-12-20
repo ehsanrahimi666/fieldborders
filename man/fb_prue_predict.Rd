@@ -44,11 +44,10 @@ output for a small area can differ from the output for the same pixels within a 
 area. Prefer areas of at least 256 x 256 pixels (about 1.3 km at 5 m).
 }
 \examples{
-\donttest{
-if (requireNamespace("torch", quietly = TRUE) && torch::torch_is_installed()) {
-  s <- fb_example_stack("california")
-  p <- fb_prue_predict(s, months = c(3, 7))     # downloads the model on first use
-  fb_plot_maps(p)
-}
+\dontrun{
+# needs the torch package with LibTorch; downloads the model (about 54 MB) on first use
+s <- fb_example_stack("california")
+p <- fb_prue_predict(s, months = c(3, 7))
+fb_plot_maps(p)
 }
 }

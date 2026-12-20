@@ -8,7 +8,7 @@ authors:
     orcid: "https://orcid.org/0000-0002-8401-472X"
   - family-names: Jung
     given-names: Chuleui
-version: 1.0.0
+version: 1.1.0
 license: GPL-3.0-or-later
 repository-code: "https://github.com/ehsanrahimi666/fieldborders"
 abstract: >-

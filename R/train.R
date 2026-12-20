@@ -5,8 +5,7 @@
 #' summarised by the temporal maximum and mean, over dates clear at both ends, of
 #' `log(|f(p) - f(q)| + 1e-4)`. Features are ranked by the area under the ROC curve (AUC)
 #' with which the temporal maximum separates across from within pairs, averaged over
-#' strata. This extends the class-separability screening of spectral indices (as in the
-#' `svid` package) from classes to field borders.
+#' strata.
 #'
 #' @param stacks An `fb_stack` or a list of them (training tiles). For many tiles, list
 #'   elements may be functions without arguments that return the stack; each tile is then
@@ -117,7 +116,7 @@ print.fb_contrast <- function(x, n = 10, ...) {
 #' @export
 fb_select_features <- function(contrast, k = 8L, max_cor = 0.9, n_sub = 100000L, seed = 1L) {
   stopifnot(inherits(contrast, "fb_contrast"))
-  set.seed(seed)
+  local_seed(seed)
   sub <- if (length(contrast$y) > n_sub) sample.int(length(contrast$y), n_sub) else seq_along(contrast$y)
   R <- apply(contrast$tmax[sub, , drop = FALSE], 2, rank, na.last = "keep")
   chosen <- character()

@@ -13,20 +13,11 @@ test_that("cropland variables include NDVI when red and near-infrared are presen
   expect_false("NDSW" %in% v$name)
 })
 
-test_that("published indices of svid are rewritten in band names", {
-  skip_if_not_installed("svid")
-  fs <- fb_feature_set(fb_example_bands(), set = "svid")
-  sv <- fs[fs$type == "svid", ]
-  expect_gt(nrow(sv), 50)
-  # every expression uses only the stack's bands and evaluates on reflectances
-  used <- unique(unlist(lapply(sv$expr, function(e) all.vars(str2lang(e)))))
-  expect_true(all(used %in% fb_example_bands()))
-  X <- matrix(runif(20 * 10, 0.02, 0.5), 20)
-  v <- fieldborders:::feature_matrix(sv, X, 1, fb_example_bands())
-  expect_equal(dim(v), c(20L, nrow(sv)))
-  # expressions from an svid grammar are added
-  g <- svid::svid_grammar(bands = c("R", "N", "S1"), ops = c("-", "/"), max_depth = 1L)
-  fg <- fb_feature_set(fb_example_bands(), set = "svid", grammar = g)
-  expect_gt(nrow(fg), nrow(fs))
-  expect_true("(B08)/(B11)" %in% fg$expr)
+test_that("features given as expressions in band names are evaluated on reflectances", {
+  defs <- data.frame(name = "EVI", type = "index",
+                     expr = "2.5 * (B08 - B04) / (B08 + 6 * B04 - 7.5 * B02 + 1)")
+  X <- matrix(c(0.05, 0.04, 0.08, 0.06, 0.30, 0.45), 2)
+  v <- fieldborders:::feature_matrix(defs, X, 1, c("B02", "B04", "B08"))
+  expect_equal(unname(v[, 1]), 2.5 * (X[, 3] - X[, 2]) / (X[, 3] + 6 * X[, 2] - 7.5 * X[, 1] + 1))
+  expect_error(fb_feature_set(c("B04", "B04")), "distinct")
 })

@@ -190,7 +190,7 @@ fb_bootstrap <- function(counts, comparisons, metric = c("obj_f1", "obj_recall",
     cbind(d$obj_tp, d$obj_fp, d$obj_fn)
   })
   names(arr) <- unique(c(comparisons))
-  set.seed(seed)
+  local_seed(seed)
   strata <- split(seq_len(nrow(tiles)), tiles$stratum)
   idx <- replicate(B, unlist(lapply(strata, function(i) i[sample.int(length(i), length(i), replace = TRUE)]), use.names = FALSE),
                    simplify = FALSE)

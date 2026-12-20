@@ -41,7 +41,7 @@ Runs the complete workflow on a stack: TBC edge and cropland maps from a model,
 optional fusion with deep-model probabilities, field objects and polygons.
 }
 \examples{
-s <- fb_example_stack("moghan")
+s <- fb_example_stack("california")
 res <- fb_fields(s)
 res$polygons
 fb_plot_fields(res$fields, s)

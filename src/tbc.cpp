@@ -12,7 +12,7 @@ using namespace Rcpp;
 // ends, of log(|f(p) - f(q)| + eps) for each feature; summaries without a common clear date
 // take the training mean. The logistic edge model gives the pair probability, and the edge
 // map is the maximum over the four directions (0 where no pair is centred on the pixel).
-// [[Rcpp::export(name = ".edge_map_cpp")]]
+// [[Rcpp::export(name = ".edge_map_cpp", rng = false)]]
 NumericVector edge_map_cpp(NumericMatrix FT, LogicalMatrix CT, int nrow, int ncol, int K,
                            NumericVector beta, double intercept, NumericVector mu, NumericVector sd,
                            double eps) {
@@ -78,7 +78,7 @@ NumericVector edge_map_cpp(NumericMatrix FT, LogicalMatrix CT, int nrow, int nco
 // column for the standard deviation.
 // AT holds the values with one column per row of the result (that is, the transposed
 // matrix of rows by dates).
-// [[Rcpp::export(name = ".row_stats_cpp")]]
+// [[Rcpp::export(name = ".row_stats_cpp", rng = false)]]
 NumericMatrix row_stats_cpp(NumericMatrix AT, NumericVector probs) {
   const int n = AT.ncol(), M = AT.nrow(), np = probs.size();
   NumericMatrix out(n, np + 1);

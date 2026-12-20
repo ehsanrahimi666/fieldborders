@@ -5,11 +5,11 @@
 \alias{fb_example_stack}
 \alias{fb_example_bands}
 \alias{fb_example_names}
-\title{Example data shipped with the package}
+\title{Example data}
 \usage{
-fb_example_files(name = fb_example_names())
+fb_example_files(name = fb_example_names(), full = FALSE)
 
-fb_example_stack(name = fb_example_names())
+fb_example_stack(name = fb_example_names(), full = FALSE)
 
 fb_example_bands()
 
@@ -17,6 +17,9 @@ fb_example_names()
 }
 \arguments{
 \item{name}{Example name, one of \code{fb_example_names()}.}
+
+\item{full}{Use the full monthly series of the California example instead of the
+installed one; the other examples always have their full series.}
 }
 \value{
 \code{fb_example_files()}: a list with the image and clear-mask files, the dates,
@@ -26,19 +29,19 @@ FTW map (\code{ftw}); missing items are \code{NULL}. \code{fb_example_stack()}: 
 the example names.
 }
 \description{
-Small Sentinel-2 time series (for each month, the scene with the fewest invalid pixels in
-the tile that holds the window; ten bands, resampled to the Fields of The World grid of about
-5 m, about 1 km across) of four agricultural landscapes, with the output of the PRUE
-deep model for the same window (\code{fb_prue_predict()} on the example stack), the Fields of
-The World global field map of the same year where available, and reference field
-polygons where their licence allows redistribution:
+Sentinel-2 time series of four agricultural landscapes (for each month, the scene with
+the fewest invalid pixels in the tile that holds the window; ten bands, resampled to the
+Fields of The World grid of about 5 m), with the output of the PRUE deep model for the
+same window (\code{\link[=fb_prue_predict]{fb_prue_predict()}} on the example stack), the Fields of The World global
+field map of the same year where available, and reference field polygons where their
+licence allows redistribution:
 }
 \details{
 \itemize{
 \item \code{"california"}: Colusa County, Sacramento Valley, USA, 2024: rice, orchards and
 row crops. Reference fields from the California Department of Water Resources
 Statewide Crop Mapping 2024 (CC0-1.0). PRUE months March and July.
-\item \code{"washington"}: Columbia Basin, Washington, USA: centre-pivot and rectangular
+\item \code{"washington"}: Columbia Basin, Washington, USA, 2024: centre-pivot and rectangular
 irrigated fields. PRUE months March and July.
 \item \code{"brazil"}: Tocantins, Brazil, season July 2019 to June 2020: large summer-crop
 fields in the Cerrado. PRUE months September and January.
@@ -46,14 +49,26 @@ fields in the Cerrado. PRUE months September and January.
 and July.
 }
 
-The windows lie in tiles that were not used to fit or tune the pretrained models.
+The windows are 192 x 192 pixels (about 1 km across; 160 x 160 pixels for \code{"moghan"})
+and lie in tiles that were not used to fit or tune the pretrained models. The California
+example is installed with the package with the scenes of the odd months (January to
+November). The full monthly series of all four examples are kept in the Zenodo record of
+the package data (\doi{10.5281/zenodo.25435049}); the windows of \code{"washington"},
+\code{"brazil"} and \code{"moghan"}, and the full California series (\code{full = TRUE}), are
+downloaded into the cache directory (\code{\link[=fb_cache_dir]{fb_cache_dir()}}) on first use.
+
 Contains modified Copernicus Sentinel data 2019, 2020 and 2024. The FTW global
 field map is licensed CC-BY-4.0 (Fields of The World).
 }
 \examples{
 fb_example_names()
-s <- fb_example_stack("washington")
+s <- fb_example_stack("california")
 s
-fb_plot_rgb(s, date = 7)
+fb_plot_rgb(s, date = "2024-07-27")
 str(fb_example_files("california"))
+\dontrun{
+# downloads the Washington window (about 5 MB) on first use
+w <- fb_example_stack("washington")
+fb_plot_rgb(w, date = 7)
+}
 }

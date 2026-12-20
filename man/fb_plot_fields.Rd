@@ -36,13 +36,11 @@ A \code{ggplot} object.
 Field objects or polygons over the image
 }
 \examples{
-s <- fb_example_stack("moghan")
+s <- fb_example_stack("california")
 m <- fb_model_pretrained()
 fields <- fb_delineate(fb_tbc_maps(s, m), thresholds = m$thresholds)
-fb_plot_fields(fields, s, date = 7)
+fb_plot_fields(fields, s, date = "2024-07-27")
 # with reference fields (dashed)
-s2 <- fb_example_stack("california")
-f2 <- fb_delineate(fb_tbc_maps(s2, m), thresholds = m$thresholds)
 ref_poly <- sf::st_read(fb_example_files("california")$fields, quiet = TRUE)
-fb_plot_fields(f2, s2, date = 7, reference = ref_poly)
+fb_plot_fields(fields, s, date = "2024-07-27", reference = ref_poly)
 }

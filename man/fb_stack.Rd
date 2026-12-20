@@ -33,11 +33,11 @@ Bundles a multi-date, multi-band image with its acquisition dates, band names an
 per-date clear-sky masks. All other functions of the package take this object.
 }
 \examples{
-# two dates of the California example, ten bands each, read with terra
+# the March and July scenes of the California example, ten bands each, read with terra
 f <- fb_example_files("california")
-r <- terra::rast(f$images[c(3, 7)])
-s <- fb_stack(r, dates = f$dates[c(3, 7)], bands = fb_example_bands(),
-              clear = terra::rast(f$clear[c(3, 7)]))
+r <- terra::rast(f$images[c(2, 4)])
+s <- fb_stack(r, dates = f$dates[c(2, 4)], bands = fb_example_bands(),
+              clear = terra::rast(f$clear[c(2, 4)]))
 s
 fb_dates(s)
 }

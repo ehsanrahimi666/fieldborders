@@ -32,7 +32,7 @@ fb_fit_fusion <- function(tbc_maps, dl_maps, references, n_pixels = 20000L, seed
     cls <- as.integer(terra::values(references[[i]][["class"]], mat = FALSE))
     xb <- cbind(safe_logit(P[, "boundary"]), safe_logit(M[, "edge"]))
     xf <- cbind(safe_logit(P[, "field"] + P[, "boundary"]), safe_logit(M[, "cropland"]))
-    set.seed(seed + i - 1L)
+    local_seed(seed + i - 1L)
     pick <- function(w) if (length(w) > n_pixels) sort(w[sample.int(length(w), n_pixels)]) else w
     b1 <- pick(which(cls == 2L)); b0 <- pick(which(cls == 1L))
     f1 <- pick(which(cls %in% c(1L, 2L))); f0 <- pick(which(cls == 0L))

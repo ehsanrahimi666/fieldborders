@@ -29,6 +29,7 @@ probabilities (\code{\link[=fb_prue_predict]{fb_prue_predict()}}, \code{\link[=f
 Useful links:
 \itemize{
   \item \url{https://github.com/ehsanrahimi666/fieldborders}
+  \item \url{https://ehsanrahimi666.github.io/fieldborders/}
   \item Report bugs at \url{https://github.com/ehsanrahimi666/fieldborders/issues}
 }
 

@@ -31,7 +31,8 @@
 #' @param invalid_classes Scene classification classes treated as invalid; add 11 to treat
 #'   snow as invalid.
 #' @param stac_url,collection STAC API and collection.
-#' @param dir Optional directory where the stack is written ([fb_write_stack()]).
+#' @param dir Optional directory where the stack is written, as by [fb_write_stack()];
+#'   otherwise the images are kept in a temporary folder of the session.
 #' @param verbose Print progress.
 #' @return An `fb_stack` of digital numbers (`scale = 10000`) with clear-sky masks; the
 #'   scene identifiers are stored in the attribute `"items"`.
@@ -67,9 +68,8 @@ fb_s2_monthly <- function(aoi, start, end, bands = c("B02", "B03", "B04", "B05",
   keep_cand <- unlist(lapply(split(seq_along(feats), mo), function(w) w[order(cc[w])][seq_len(min(length(w), max_per_month))]))
   feats <- feats[sort(keep_cand)]
   if (verbose) message(length(feats), " scenes found; reading scene classifications")
-  scl <- lapply(feats, function(f) warp_asset(f$assets$SCL$href, grid, "near"))
-  inv <- vapply(scl, function(r) {
-    v <- terra::values(r, mat = FALSE)
+  inv <- vapply(feats, function(f) {
+    v <- terra::values(warp_asset(f$assets$SCL$href, grid, "near"), mat = FALSE)
     mean(is.na(v) | v %in% invalid_classes)
   }, 0)
   dt <- as.Date(substr(vapply(feats, function(f) f$properties$datetime, ""), 1, 10))
@@ -82,20 +82,33 @@ fb_s2_monthly <- function(aoi, start, end, bands = c("B02", "B03", "B04", "B05",
   keep <- keep[order(dt[keep])]
   if (!length(keep)) stop("no month with at most ", max_invalid * 100, " % invalid pixels")
   if (verbose) message(length(keep), " months kept; reading ", length(bands), " bands")
-  layers <- list(); clear <- list()
+  # each month is written to a file as soon as it is read (in dir, or else in a temporary
+  # folder), so that the memory needed does not grow with the number of months
+  wd <- if (is.null(dir)) tempfile("fb_s2_") else dir
+  dir.create(wd, recursive = TRUE, showWarnings = FALSE)
+  img <- msk <- character()
   for (k in keep) {
     f <- feats[[k]]
     pb <- suppressWarnings(as.numeric(f$properties[["s2:processing_baseline"]]))
     off <- if (is.finite(pb) && pb >= 4) 1000 else 0
     r <- terra::rast(lapply(bands, function(b) warp_asset(f$assets[[b]]$href, grid, "bilinear")))
-    r <- terra::clamp(r - off, lower = 0, values = TRUE)
-    layers[[length(layers) + 1]] <- round(r)
-    s <- scl[[k]]
-    clear[[length(clear) + 1]] <- terra::ifel(is.na(s) | s %in% invalid_classes, 0, 1)
+    r <- round(terra::clamp(r - off, lower = 0, values = TRUE))
+    img <- c(img, file.path(wd, sprintf("s2_%s.tif", format(dt[k]))))
+    terra::writeRaster(r, img[length(img)], overwrite = TRUE, datatype = "INT2U",
+                       gdal = c("COMPRESS=DEFLATE", "PREDICTOR=2"))
+    s <- warp_asset(f$assets$SCL$href, grid, "near")
+    msk <- c(msk, file.path(wd, sprintf("s2_%s_clear.tif", format(dt[k]))))
+    terra::writeRaster(terra::ifel(is.na(s) | s %in% invalid_classes, 0, 1), msk[length(msk)], overwrite = TRUE,
+                       datatype = "INT1U", gdal = "COMPRESS=DEFLATE")
+    rm(r, s)
+    invisible(gc())   # frees the image memory held by terra before the next month is read
   }
-  st <- fb_stack(terra::rast(layers), dt[keep], bands, terra::rast(clear), scale = 10000)
+  st <- fb_read_stack(img, bands = bands, dates = dt[keep], clear = msk, scale = 10000)
   attr(st, "items") <- vapply(feats[keep], function(f) f$id, "")
-  if (!is.null(dir)) fb_write_stack(st, dir)
+  if (!is.null(dir)) {
+    utils::write.csv(data.frame(date = format(dt[keep]), image = img, clear = msk, item = attr(st, "items")),
+                     file.path(dir, "s2_index.csv"), row.names = FALSE)
+  }
   st
 }
 
