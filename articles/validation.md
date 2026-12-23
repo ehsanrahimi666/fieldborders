@@ -33,8 +33,8 @@ class:
 
 ``` r
 
-s <- fb_example_stack("california")
-f <- fb_example_files("california")
+s <- fb_example_stack("california", full = TRUE)
+f <- fb_example_files("california", full = TRUE)
 ref <- fb_reference(sf::st_read(f$fields, quiet = TRUE), s)
 m <- fb_model_pretrained("general")
 fields <- fb_delineate(fb_tbc_maps(s, m), thresholds = m$thresholds)
@@ -220,8 +220,9 @@ known, it does not replace the pre-specified comparison.
 TBC is therefore a strong method where it was developed and a useful
 complement to the deep models, but it is not uniformly better than they
 are, and its accuracy depends on the minimum field size. Where reference
-fields of the target region exist, train a local model
-([`vignette("training")`](https://ehsanrahimi666.github.io/fieldborders/articles/training.md)),
+fields of the target region exist, train a local model (the article
+[Train a model on your own reference
+fields](https://ehsanrahimi666.github.io/fieldborders/articles/training.md)),
 tune its thresholds over a wide grid and compare TBC, the deep model and
 their fusion on separate tiles before mapping a large area.
 

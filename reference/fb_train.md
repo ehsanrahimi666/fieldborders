@@ -129,9 +129,9 @@ m <- fb_train(s, ref, n_pairs = 1000, n_pixels = 2000, num_trees = 50)
 m
 #> <fb_model> temporal boundary contrast
 #>   bands            : B02, B03, B04, B05, B06, B07, B08, B8A, B11, B12 
-#>   edge features    : ND(B05,B08) | ND(B06,B08) | ND(B04,B08) | B08 | ND(B03,B08) | B04 | ND(B02,B08) | ND(B05,B8A) 
+#>   edge features    : B08 | ND(B05,B08) | ND(B07,B08) | ND(B03,B08) | ND(B04,B08) | ND(B02,B08) | B04 | B8A 
 #>   cropland learner : xgboost 
 #>   training         : 1 tiles, 1,034 pairs (34 across), 4,000 pixels
-#>   in-sample AUC    : edge 0.998, cropland 1.000
+#>   in-sample AUC    : edge 0.997, cropland 1.000
 #>   thresholds       : t_edge 0.50, t_field 0.50, min_size 50 pixels
 ```

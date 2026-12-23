@@ -5,9 +5,7 @@ two ends lie in different fields) and inside fields (within pairs),
 every candidate feature is summarised by the temporal maximum and mean,
 over dates clear at both ends, of `log(|f(p) - f(q)| + 1e-4)`. Features
 are ranked by the area under the ROC curve (AUC) with which the temporal
-maximum separates across from within pairs, averaged over strata. This
-extends the class-separability screening of spectral indices (as in the
-`svid` package) from classes to field borders.
+maximum separates across from within pairs, averaged over strata.
 
 ## Usage
 
@@ -70,11 +68,11 @@ ref <- fb_reference(sf::st_read(f$fields, quiet = TRUE), s)
 rk <- fb_rank_contrast(s, ref, n_pairs = 1000)
 head(rk$ranking)
 #>       feature type       auc   auc_all
-#> 1 ND(B05,B08)   nd 0.9876176 0.9876176
-#> 2 ND(B06,B08)   nd 0.9837059 0.9837059
-#> 3 ND(B07,B08)   nd 0.9813235 0.9813235
-#> 4 ND(B04,B08)   nd 0.9770294 0.9770294
-#> 5         B08 band 0.9765735 0.9765735
-#> 6 ND(B03,B08)   nd 0.9761471 0.9761471
+#> 1         B08 band 0.9765294 0.9765294
+#> 2 ND(B05,B08)   nd 0.9695882 0.9695882
+#> 3 ND(B07,B08)   nd 0.9610588 0.9610588
+#> 4 ND(B06,B08)   nd 0.9575882 0.9575882
+#> 5 ND(B03,B08)   nd 0.9564706 0.9564706
+#> 6 ND(B04,B08)   nd 0.9527353 0.9527353
 fb_plot_ranking(rk, n = 15)
 ```

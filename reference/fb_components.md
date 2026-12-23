@@ -37,9 +37,9 @@ fb_components(m > 0, connectivity = 8)
 #> [1,]    1    0    2
 #> [2,]    1    0    0
 #> [3,]    0    1    1
-# cropland patches of the Washington example
-maps <- fb_tbc_maps(fb_example_stack("washington"), fb_model_pretrained())
+# cropland patches of the California example
+maps <- fb_tbc_maps(fb_example_stack("california"), fb_model_pretrained())
 crop <- terra::as.matrix(maps[["cropland"]], wide = TRUE) > 0.5
 max(fb_components(crop))
-#> [1] 27
+#> [1] 113
 ```

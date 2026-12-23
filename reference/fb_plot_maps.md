@@ -40,5 +40,5 @@ A `ggplot` object with one panel per layer.
 maps <- fb_tbc_maps(fb_example_stack("california"), fb_model_pretrained("california"))
 fb_plot_maps(maps)
 
-fb_plot_maps(fb_read_probabilities(fb_example_files("brazil")$prue), palette = "viridis")
+fb_plot_maps(fb_read_probabilities(fb_example_files("california")$prue), palette = "viridis")
 ```

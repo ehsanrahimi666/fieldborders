@@ -32,12 +32,12 @@ table(fb_finalise(lab, lab > 0))
 #> 
 #>  0  1  2 
 #> 10 50 40 
-# watershed basins of the Washington example turned into separate objects
-maps <- fb_tbc_maps(fb_example_stack("washington"), fb_model_pretrained())
+# watershed basins of the California example turned into separate objects
+maps <- fb_tbc_maps(fb_example_stack("california"), fb_model_pretrained())
 E <- terra::as.matrix(maps[["edge"]], wide = TRUE)
 F <- terra::as.matrix(maps[["cropland"]], wide = TRUE)
 ws <- fb_watershed(E, fb_components(F > 0.7 & E < 0.3), mask = F > 0.5)
 obj <- fb_finalise(ws, F > 0.5)
 max(fb_components(obj))
-#> [1] 73
+#> [1] 194
 ```

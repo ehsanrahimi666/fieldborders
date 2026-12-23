@@ -109,4 +109,7 @@ Object-level accuracy compatible with the Fields of The World benchmark.
   [`fb_example_stack()`](https://ehsanrahimi666.github.io/fieldborders/reference/fb_example_files.md)
   [`fb_example_bands()`](https://ehsanrahimi666.github.io/fieldborders/reference/fb_example_files.md)
   [`fb_example_names()`](https://ehsanrahimi666.github.io/fieldborders/reference/fb_example_files.md)
-  : Example data shipped with the package
+  : Example data
+- [`fb_cache_dir()`](https://ehsanrahimi666.github.io/fieldborders/reference/fb_cache_dir.md)
+  [`fb_cache_clear()`](https://ehsanrahimi666.github.io/fieldborders/reference/fb_cache_dir.md)
+  : Cache directory of the package

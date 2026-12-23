@@ -7,7 +7,7 @@ cut and harvested at different times. The **temporal boundary contrast**
 (TBC) method in `fieldborders` uses this. For pairs of pixels on either
 side of a known border and pairs inside one field, it measures how
 differently every band and normalised difference changes between the two
-pixels over a year of monthly Sentinel-2 images, ranks the features by
+pixels over a season of monthly Sentinel-2 images, ranks the features by
 how well this contrast separates the two kinds of pairs, and learns from
 the best of them:
 
@@ -25,32 +25,32 @@ the object metric of the Fields of The World (FTW) benchmark.
 
 library(fieldborders)
 library(ggplot2)
-library(patchwork)
 ```
 
 ## A Sentinel-2 time series
 
-The package ships four small windows (about 1 km across) of monthly
-Sentinel-2 scenes, ten bands each, on the FTW grid of about 5 m. This
-one is in the Columbia Basin of Washington, with centre-pivot and
-rectangular irrigated fields:
+The package installs a window of about 1 km in Colusa County, California
+(rice, orchards and row crops), with the Sentinel-2 scenes of six months
+of 2024, ten bands each, on the FTW grid of about 5 m. Three more
+windows, and the full monthly series of this one, are downloaded on
+first use (see
+[`?fb_example_files`](https://ehsanrahimi666.github.io/fieldborders/reference/fb_example_files.md)).
 
 ``` r
 
-s <- fb_example_stack("washington")
+s <- fb_example_stack("california")
 s
-#> <fb_stack> 192 x 192 pixels, 11 dates, 10 bands
-#>   dates : 2024-01-14 to 2024-12-09 
+#> <fb_stack> 192 x 192 pixels, 6 dates, 10 bands
+#>   dates : 2024-01-29 to 2024-11-29 
 #>   bands : B02, B03, B04, B05, B06, B07, B08, B8A, B11, B12 
 #>   scale : 10000 
 #>   crs   : WGS 84 
-#>   clear : 100% 100% 100% 100% 100% 100% 100% 100% 100% 100% 100%
+#>   clear : 100% 100% 100% 100% 100% 100%
 ```
 
 ``` r
 
-months <- c(3, 5, 7, 9)
-wrap_plots(lapply(months, function(k) fb_plot_rgb(s, date = k) + labs(subtitle = NULL)), nrow = 1)
+fb_plot_rgb(s, date = "2024-07-27")
 ```
 
 ![](fieldborders_files/figure-html/unnamed-chunk-3-1.png)
@@ -61,8 +61,7 @@ Your own images enter the same way through
 [`fb_stack()`](https://ehsanrahimi666.github.io/fieldborders/reference/fb_stack.md)
 (a `SpatRaster`), and
 [`fb_s2_monthly()`](https://ehsanrahimi666.github.io/fieldborders/reference/fb_s2_monthly.md)
-downloads a monthly series for any area (see
-[`vignette("new-area")`](https://ehsanrahimi666.github.io/fieldborders/articles/new-area.md)).
+downloads a monthly series for any area from a STAC catalogue.
 
 ## Edge and cropland maps
 
@@ -96,71 +95,44 @@ fb_plot_maps(maps)
 
 [`fb_delineate()`](https://ehsanrahimi666.github.io/fieldborders/reference/fb_delineate.md)
 turns the maps into field objects, with the thresholds that were tuned
-for the model on separate reference tiles:
-
-``` r
-
-m$thresholds
-#> $t_edge
-#> [1] 0.6
-#> 
-#> $t_field
-#> [1] 0.3
-#> 
-#> $min_size
-#> [1] 400
-#> 
-#> $min_area
-#> [1] 10940
-fields <- fb_delineate(maps, thresholds = m$thresholds)
-```
-
-``` r
-
-fb_plot_fields(fields, s, date = 7)
-```
-
-![](fieldborders_files/figure-html/unnamed-chunk-7-1.png)
-
+for the model on separate reference tiles, and
 [`fb_polygons()`](https://ehsanrahimi666.github.io/fieldborders/reference/fb_polygons.md)
 converts the objects to an `sf` data frame with the area, perimeter,
-compactness and mean map values of each field, ready to be written to
-any vector format:
+compactness and mean map values of each field:
 
 ``` r
 
+fields <- fb_delineate(maps, thresholds = m$thresholds)
 p <- fb_polygons(fields, maps)
 head(p)
 #> Simple feature collection with 6 features and 6 fields
 #> Geometry type: POLYGON
 #> Dimension:     XY
-#> Bounding box:  xmin: -119.1713 ymin: 46.53552 xmax: -119.161 ymax: 46.54525
+#> Bounding box:  xmin: -121.9666 ymin: 39.03996 xmax: -121.9599 ymax: 39.05034
 #> Geodetic CRS:  WGS 84
 #>   field_id   area_ha perimeter_m compactness mean_edge mean_cropland
-#> 1        1 23.211101   2571.4177   0.4411237 0.2024311     0.9759057
-#> 2        4  1.933387    873.2404   0.3186112 0.5731383     0.8261993
-#> 3        8  7.236378   1645.0143   0.3360406 0.3947174     0.9262362
-#> 4       12 12.161893   1993.7818   0.3844641 0.2700907     0.9477701
-#> 5       13  1.585351    863.4161   0.2672360 0.4966539     0.9203941
-#> 6       14  3.386969   1124.9640   0.3363132 0.4967495     0.8474157
+#> 1        1 10.753944   4727.5110  0.06046618 0.2443226     0.7525197
+#> 2        2  1.616095    881.2579  0.26149935 0.3821666     0.7153128
+#> 3        6  2.255983    831.4389  0.41009557 0.4852317     0.8524874
+#> 4        7  7.617536   1857.9424  0.27730640 0.2982415     0.7566224
+#> 5        8  8.978757   2577.4940  0.16983638 0.3593764     0.8083013
+#> 6        9  2.637589    716.7135  0.64524666 0.3453978     0.8982723
 #>                         geometry
-#> 1 POLYGON ((-119.1713 46.5452...
-#> 2 POLYGON ((-119.1702 46.5384...
-#> 3 POLYGON ((-119.167 46.54076...
-#> 4 POLYGON ((-119.1636 46.5395...
-#> 5 POLYGON ((-119.1666 46.5430...
-#> 6 POLYGON ((-119.1651 46.5417...
-f <- tempfile(fileext = ".gpkg")
-sf::st_write(p, f, quiet = TRUE)
+#> 1 POLYGON ((-121.9666 39.0503...
+#> 2 POLYGON ((-121.9666 39.0478...
+#> 3 POLYGON ((-121.966 39.0412,...
+#> 4 POLYGON ((-121.9638 39.0481...
+#> 5 POLYGON ((-121.9636 39.0446...
+#> 6 POLYGON ((-121.961 39.04142...
 ```
 
 [`fb_fields()`](https://ehsanrahimi666.github.io/fieldborders/reference/fb_fields.md)
-runs the same steps in one call.
+runs these steps in one call.
 
-## How good is it?
+## Accuracy against reference fields
 
-The California example comes with reference fields from the California
-Department of Water Resources.
+The window comes with reference fields from the California Department of
+Water Resources Statewide Crop Mapping 2024.
 [`fb_reference()`](https://ehsanrahimi666.github.io/fieldborders/reference/fb_reference.md)
 rasterises them to the image grid (field interior, boundary,
 background), and
@@ -170,30 +142,24 @@ over union above 0.5, as in the FTW benchmark:
 
 ``` r
 
-s_ca <- fb_example_stack("california")
-f_ca <- fb_example_files("california")
-ref_poly <- sf::st_read(f_ca$fields, quiet = TRUE)
-ref <- fb_reference(ref_poly, s_ca)
-maps_ca <- fb_tbc_maps(s_ca, m)
-fields_ca <- fb_delineate(maps_ca, thresholds = m$thresholds)
-ev <- fb_evaluate(ref, fields_ca)
+ref_poly <- sf::st_read(fb_example_files("california")$fields, quiet = TRUE)
+ref <- fb_reference(ref_poly, s)
+ev <- fb_evaluate(ref, fields)
 fb_accuracy(ev)[, c("reference_fields", "predicted_fields", "obj_precision", "obj_recall", "obj_f1")]
 #>   reference_fields predicted_fields obj_precision obj_recall    obj_f1
-#> 1               11               13     0.7692308  0.9090909 0.8333333
+#> 1               11               10           0.9  0.8181818 0.8571429
 ```
 
 ``` r
 
-fb_plot_fields(fields_ca, s_ca, date = 7, reference = ref_poly)
+fb_plot_fields(fields, s, date = "2024-07-27", reference = ref_poly)
 ```
 
-![](fieldborders_files/figure-html/unnamed-chunk-10-1.png)
+![](fieldborders_files/figure-html/unnamed-chunk-8-1.png)
 
 The dashed white lines are the reference fields. A window this small
-holds only a few fields, so these numbers say little about accuracy in
-general;
-[`vignette("validation")`](https://ehsanrahimi666.github.io/fieldborders/articles/validation.md)
-summarises the validation on several thousand reference fields.
+holds only ten reference fields, so these numbers say little about
+accuracy in general.
 
 ## Adding a deep model
 
@@ -201,52 +167,56 @@ Deep segmentation models such as the FTW PRUE models predict, for every
 pixel, the probability of background, field interior and field boundary
 from two images of the season.
 [`fb_prue_predict()`](https://ehsanrahimi666.github.io/fieldborders/reference/fb_prue_predict.md)
-runs PRUE in R (it needs the `torch` package); the examples include its
-output for each window:
+runs PRUE in R with the `torch` package; the example includes its output
+for the window.
+[`fb_fuse()`](https://ehsanrahimi666.github.io/fieldborders/reference/fb_fuse.md)
+combines the deep-model and TBC probabilities with two logistic
+regressions fitted on reference pixels:
 
 ``` r
 
-dl <- fb_read_probabilities(f_ca$prue)
+dl <- fb_read_probabilities(fb_example_files("california")$prue)
 fu <- fb_model_pretrained("general", "fusion")
-fused <- fb_fuse(maps_ca, dl, fu)
-```
-
-The fusion combines the deep-model and TBC probabilities with two
-logistic regressions fitted on reference pixels. The three edge maps
-side by side:
-
-``` r
-
-edges <- c(dl[["boundary"]], maps_ca[["edge"]], fused[["edge"]])
-names(edges) <- c("PRUE B3", "TBC", "TBC + PRUE B3")
-fb_plot_maps(edges)
-```
-
-![](fieldborders_files/figure-html/unnamed-chunk-12-1.png)
-
-and the accuracy of the objects obtained from each, all with the same
-object procedure (the deep model alone with the thresholds of the
-fusion):
-
-``` r
-
+fused <- fb_fuse(maps, dl, fu)
 counts <- rbind(
   cbind(method = "PRUE B3", fb_evaluate(ref, fb_delineate(dl, thresholds = fu$thresholds))),
-  cbind(method = "TBC", fb_evaluate(ref, fields_ca)),
+  cbind(method = "TBC", ev),
   cbind(method = "TBC + PRUE B3", fb_evaluate(ref, fb_delineate(fused, thresholds = fu$thresholds))))
-fb_plot_accuracy(fb_accuracy(counts, by = "method"))
+fb_accuracy(counts, by = "method")[, c("method", "obj_precision", "obj_recall", "obj_f1")]
+#>          method obj_precision obj_recall    obj_f1
+#> 1       PRUE B3         0.875  0.6363636 0.7368421
+#> 2           TBC         0.900  0.8181818 0.8571429
+#> 3 TBC + PRUE B3         1.000  0.9090909 0.9523810
 ```
 
-![](fieldborders_files/figure-html/unnamed-chunk-13-1.png)
+## Training on your own fields
+
+With reference polygons of the area,
+[`fb_train()`](https://ehsanrahimi666.github.io/fieldborders/reference/fb_train.md)
+ranks the candidate features by their contrast across field borders,
+selects weakly correlated top features and fits the edge and cropland
+models;
+[`fb_tune()`](https://ehsanrahimi666.github.io/fieldborders/reference/fb_tune.md)
+chooses the thresholds on separate tiles. A small model on the example
+window:
+
+``` r
+
+m_local <- fb_train(s, ref, n_pairs = 1000, n_pixels = 3000)
+m_local
+#> <fb_model> temporal boundary contrast
+#>   bands            : B02, B03, B04, B05, B06, B07, B08, B8A, B11, B12 
+#>   edge features    : B08 | ND(B05,B08) | ND(B07,B08) | ND(B03,B08) | ND(B04,B08) | ND(B02,B08) | B04 | B8A 
+#>   cropland learner : xgboost 
+#>   training         : 1 tiles, 1,034 pairs (34 across), 6,000 pixels
+#>   in-sample AUC    : edge 0.997, cropland 1.000
+#>   thresholds       : t_edge 0.50, t_field 0.50, min_size 50 pixels
+```
 
 ## Where next
 
-- [`vignette("training")`](https://ehsanrahimi666.github.io/fieldborders/articles/training.md):
-  train a model on your own reference fields and choose the features and
-  thresholds.
-- [`vignette("new-area")`](https://ehsanrahimi666.github.io/fieldborders/articles/new-area.md):
-  download Sentinel-2 for any area and map its fields.
-- [`vignette("gallery")`](https://ehsanrahimi666.github.io/fieldborders/articles/gallery.md):
-  the pretrained model in six farming regions around the world.
-- [`vignette("validation")`](https://ehsanrahimi666.github.io/fieldborders/articles/validation.md):
-  the accuracy measures and the results of the validation.
+The articles on the [documentation
+site](https://ehsanrahimi666.github.io/fieldborders/) show how to train
+and tune a model on many tiles, how to map a new area from Sentinel-2
+with the deep model, the pretrained model in six farming regions, and
+the accuracy measures.

@@ -74,14 +74,14 @@ fields <- fb_delineate(fb_tbc_maps(s, m), thresholds = m$thresholds)
 ev <- fb_evaluate(ref, fields)
 ev
 #>      tp   fp   fn obj_tp obj_fn obj_fp obj_fp_all n_pred ref_s1 hit_s1 ref_s2
-#> 1 26370 2357 1000     10      1      2          2     12      1      0      4
+#> 1 23189 1632 4181      8      3      3          3     11      1      0      4
 #>   hit_s2 ref_s3 hit_s3 ref_s4 hit_s4 ref_s5 hit_s5
-#> 1      4      6      6      0      0      0      0
+#> 1      3      6      5      0      0      0      0
 fb_accuracy(ev)
 #>   tiles pixel_precision pixel_recall pixel_iou reference_fields
-#> 1     1       0.9179518    0.9634636 0.8870724               11
+#> 1     1       0.9342492    0.8472415 0.7995655               11
 #>   predicted_fields obj_precision obj_recall    obj_f1 ref_s1 recall_s1 ref_s2
-#> 1               12     0.8333333  0.9090909 0.8695652      1         0      4
+#> 1               11     0.7272727  0.7272727 0.7272727      1         0      4
 #>   recall_s2 ref_s3 recall_s3 ref_s4 recall_s4 ref_s5 recall_s5
-#> 1         1      6         1      0        NA      0        NA
+#> 1      0.75      6 0.8333333      0        NA      0        NA
 ```

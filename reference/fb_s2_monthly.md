@@ -77,8 +77,9 @@ fb_s2_monthly(
 
 - dir:
 
-  Optional directory where the stack is written
-  ([`fb_write_stack()`](https://ehsanrahimi666.github.io/fieldborders/reference/fb_write_stack.md)).
+  Optional directory where the stack is written, as by
+  [`fb_write_stack()`](https://ehsanrahimi666.github.io/fieldborders/reference/fb_write_stack.md);
+  otherwise the images are kept in a temporary folder of the session.
 
 - verbose:
 

@@ -51,8 +51,8 @@ A `ggplot` object; `sf` layers can be added with
 ## Examples
 
 ``` r
-fb_plot_rgb(fb_example_stack("california"), date = 7)
+fb_plot_rgb(fb_example_stack("california"), date = "2024-07-27")
 
 # false colour: near infrared, red, green
-fb_plot_rgb(fb_example_stack("washington"), date = 7, bands = c("B08", "B04", "B03"))
+fb_plot_rgb(fb_example_stack("california"), date = "2024-07-27", bands = c("B08", "B04", "B03"))
 ```

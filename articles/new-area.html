@@ -12,8 +12,8 @@
 <link rel="manifest" href="../site.webmanifest">
 <script src="../deps/jquery-3.6.0/jquery-3.6.0.min.js"></script><meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
 <link href="../deps/bootstrap-5.3.8/bootstrap.min.css" rel="stylesheet">
-<script src="../deps/bootstrap-5.3.8/bootstrap.bundle.min.js"></script><link href="../deps/Source_Sans_3-0.4.10/font.css" rel="stylesheet">
-<link href="../deps/JetBrains_Mono-0.4.10/font.css" rel="stylesheet">
+<script src="../deps/bootstrap-5.3.8/bootstrap.bundle.min.js"></script><link href="../deps/Source_Sans_3-0.5.0/font.css" rel="stylesheet">
+<link href="../deps/JetBrains_Mono-0.5.0/font.css" rel="stylesheet">
 <link href="../deps/font-awesome-6.5.2/css/all.min.css" rel="stylesheet">
 <link href="../deps/font-awesome-6.5.2/css/v4-shims.min.css" rel="stylesheet">
 <script src="../deps/headroom-0.11.0/headroom.min.js"></script><script src="../deps/headroom-0.11.0/jQuery.headroom.min.js"></script><script src="../deps/bootstrap-toc-1.0.1/bootstrap-toc.min.js"></script><script src="../deps/clipboard.js-2.0.11/clipboard.min.js"></script><script src="../deps/search-1.0.0/autocomplete.jquery.min.js"></script><script src="../deps/search-1.0.0/fuse.min.js"></script><script src="../deps/search-1.0.0/mark.min.js"></script><!-- pkgdown --><script src="../pkgdown.js"></script><meta property="og:title" content="Map a new area from Sentinel-2">
@@ -26,7 +26,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">fieldborders</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.0.0</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.1.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -69,7 +69,7 @@
       <img src="../logo.png" class="logo" alt=""><h1>Map a new area from Sentinel-2</h1>
             
       
-      <small class="dont-index">Source: <a href="https://github.com/ehsanrahimi666/fieldborders/blob/main/vignettes/new-area.Rmd" class="external-link"><code>vignettes/new-area.Rmd</code></a></small>
+      <small class="dont-index">Source: <a href="https://github.com/ehsanrahimi666/fieldborders/blob/main/vignettes/articles/new-area.Rmd" class="external-link"><code>vignettes/articles/new-area.Rmd</code></a></small>
       <div class="d-none name"><code>new-area.Rmd</code></div>
     </div>
 
@@ -126,7 +126,7 @@ study:</p>
 <div class="sourceCode" id="cb4"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://patchwork.data-imaginist.com" class="external-link">patchwork</a></span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://patchwork.data-imaginist.com/reference/wrap_plots.html" class="external-link">wrap_plots</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/lapply.html" class="external-link">lapply</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">2</span>, <span class="fl">4</span>, <span class="fl">6</span>, <span class="fl">7</span>, <span class="fl">8</span>, <span class="fl">10</span><span class="op">)</span>, <span class="kw">function</span><span class="op">(</span><span class="va">k</span><span class="op">)</span> <span class="fu"><a href="../reference/fb_plot_rgb.html">fb_plot_rgb</a></span><span class="op">(</span><span class="va">s</span>, date <span class="op">=</span> <span class="va">k</span><span class="op">)</span><span class="op">)</span>, nrow <span class="op">=</span> <span class="fl">1</span><span class="op">)</span></span></code></pre></div>
-<p><img src="figures/new-area-months.png"></p>
+<p><img src="figures/new-area-months.png" class="r-plt" alt="Six true-colour Sentinel-2 images of the area near Jovein, from 20 February to 29 October 2024." width="100%"></p>
 <p>The scene classification that marks clear pixels misses some clouds,
 haze and shadows, and it treats snow as clear (add class 11 to
 <code>invalid_classes</code> to change this). If a date is visibly
@@ -162,7 +162,7 @@ with twelve.</p>
 <span><span class="co">#&gt; 4 POLYGON ((539385 4052820, 5...</span></span>
 <span><span class="co">#&gt; 5 POLYGON ((539470 4052480, 5...</span></span>
 <span><span class="fu"><a href="../reference/fb_plot_fields.html">fb_plot_fields</a></span><span class="op">(</span><span class="va">res</span><span class="op">$</span><span class="va">fields</span>, <span class="va">s</span>, date <span class="op">=</span> <span class="fl">7</span>, fill_alpha <span class="op">=</span> <span class="fl">0.4</span><span class="op">)</span></span></code></pre></div>
-<p><img src="figures/new-area-fields.png" style="width:70.0%"></p>
+<p><img src="figures/new-area-fields.png" class="r-plt" alt="True-colour image of the area near Jovein with the 16 delineated fields filled in colour and outlined in yellow." width="70%"></p>
 <p>Many plots here are smaller than the minimum field size of the
 pretrained models, about 1.1 ha (<code>m$thresholds$min_area</code>, in
 square metres). A smaller minimum keeps them, but it also keeps more
@@ -172,7 +172,7 @@ fragments of fields:</p>
 <span><span class="va">small</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/fb_delineate.html">fb_delineate</a></span><span class="op">(</span><span class="va">res</span><span class="op">$</span><span class="va">maps</span>, thresholds <span class="op">=</span> <span class="va">m</span><span class="op">$</span><span class="va">thresholds</span>, min_area <span class="op">=</span> <span class="fl">2500</span><span class="op">)</span></span>
 <span><span class="fu"><a href="../reference/fb_plot_fields.html">fb_plot_fields</a></span><span class="op">(</span><span class="va">res</span><span class="op">$</span><span class="va">fields</span>, <span class="va">s</span>, date <span class="op">=</span> <span class="fl">7</span>, fill_alpha <span class="op">=</span> <span class="fl">0.4</span>, title <span class="op">=</span> <span class="st">"Minimum field size 1.1 ha (model)"</span><span class="op">)</span> <span class="op">+</span></span>
 <span>  <span class="fu"><a href="../reference/fb_plot_fields.html">fb_plot_fields</a></span><span class="op">(</span><span class="va">small</span>, <span class="va">s</span>, date <span class="op">=</span> <span class="fl">7</span>, fill_alpha <span class="op">=</span> <span class="fl">0.4</span>, title <span class="op">=</span> <span class="st">"Minimum field size 0.25 ha"</span><span class="op">)</span></span></code></pre></div>
-<p><img src="figures/new-area-min-area.png"></p>
+<p><img src="figures/new-area-min-area.png" class="r-plt" alt="The area near Jovein delineated twice: 16 fields with the minimum field size of the model, about 1.1 ha, and 85 fields with a minimum field size of 0.25 ha." width="100%"></p>
 <p>Without reference fields, choose such settings by looking at the
 result, or better, map a few fields by hand and tune the thresholds on
 them with <code><a href="../reference/fb_tune.html">fb_tune()</a></code>.</p>
@@ -190,7 +190,7 @@ September and January.</p>
 <span><span class="va">res2</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/fb_fields.html">fb_fields</a></span><span class="op">(</span><span class="va">s</span>, dl <span class="op">=</span> <span class="va">dl</span><span class="op">)</span></span>
 <span><span class="fu"><a href="../reference/fb_plot_fields.html">fb_plot_fields</a></span><span class="op">(</span><span class="va">res</span><span class="op">$</span><span class="va">fields</span>, <span class="va">s</span>, date <span class="op">=</span> <span class="fl">7</span>, fill_alpha <span class="op">=</span> <span class="fl">0.4</span>, title <span class="op">=</span> <span class="st">"TBC"</span><span class="op">)</span> <span class="op">+</span></span>
 <span>  <span class="fu"><a href="../reference/fb_plot_fields.html">fb_plot_fields</a></span><span class="op">(</span><span class="va">res2</span><span class="op">$</span><span class="va">fields</span>, <span class="va">s</span>, date <span class="op">=</span> <span class="fl">7</span>, fill_alpha <span class="op">=</span> <span class="fl">0.4</span>, title <span class="op">=</span> <span class="st">"TBC + PRUE B3"</span><span class="op">)</span></span></code></pre></div>
-<p><img src="figures/new-area-fusion.png"></p>
+<p><img src="figures/new-area-fusion.png" class="r-plt" alt="The area near Jovein delineated with TBC alone, 16 fields, and with TBC fused with the PRUE B3 model, 24 fields." width="100%"></p>
 <p>With the deep model, 24 fields were delineated instead of 16. It
 added several of the narrow plots, but it also joined plots into one
 object in the centre, and many small plots are missing from both
@@ -215,8 +215,9 @@ at 5 m) and pads smaller areas by reflection, so map areas at least that
 large when using it; TBC works on any size.</li>
 <li>The pretrained models were fitted in irrigated and dryland
 agriculture of California and Washington. Where reference fields exist,
-train a local model (<code><a href="../articles/training.html">vignette("training")</a></code>) and check it on
-separate tiles (<code><a href="../articles/validation.html">vignette("validation")</a></code>).</li>
+train a local model (the article <a href="training.html">Train a model
+on your own reference fields</a>) and check it on separate tiles (the
+article <a href="validation.html">How accurate is it?</a>).</li>
 <li>
 <code><a href="../reference/fb_s2_monthly.html">fb_s2_monthly()</a></code> accepts an <code>sf</code> polygon, a
 bounding box or a <code>SpatRaster</code> whose grid is then used as is,

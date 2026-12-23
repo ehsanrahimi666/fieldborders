@@ -56,7 +56,7 @@ dl <- fb_read_probabilities(f$prue)
 fu <- fb_fit_fusion(tbc, dl, ref, n_pixels = 5000)
 fu
 #> <fb_fusion> logistic fusion of deep-model and TBC maps
-#>   boundary: -0.180 + 0.121 logit P(boundary) + 0.597 logit(edge)
-#>   field   : -1.643 + 0.218 logit P(field + boundary) + 0.943 logit(cropland)
+#>   boundary: -0.011 + 0.123 logit P(boundary) + 0.563 logit(edge)
+#>   field   : -1.076 + 0.243 logit P(field + boundary) + 0.958 logit(cropland)
 #>   thresholds: t_edge 0.40, t_field 0.50, min_size 50 pixels
 ```

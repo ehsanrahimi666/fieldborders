@@ -56,11 +56,11 @@ An object of class `fb_stack`: a list with `data` (`SpatRaster`),
 ## Examples
 
 ``` r
-# two dates of the California example, ten bands each, read with terra
+# the March and July scenes of the California example, ten bands each, read with terra
 f <- fb_example_files("california")
-r <- terra::rast(f$images[c(3, 7)])
-s <- fb_stack(r, dates = f$dates[c(3, 7)], bands = fb_example_bands(),
-              clear = terra::rast(f$clear[c(3, 7)]))
+r <- terra::rast(f$images[c(2, 4)])
+s <- fb_stack(r, dates = f$dates[c(2, 4)], bands = fb_example_bands(),
+              clear = terra::rast(f$clear[c(2, 4)]))
 s
 #> <fb_stack> 192 x 192 pixels, 2 dates, 10 bands
 #>   dates : 2024-03-19 to 2024-07-27 

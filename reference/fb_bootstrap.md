@@ -67,6 +67,6 @@ counts <- do.call(rbind, lapply(seq_along(quarters), function(k) {
     cbind(tile = k, method = nm, fb_evaluate(terra::crop(ref, q), terra::crop(fields[[nm]], q)))))
 }))
 fb_bootstrap(counts, c("FUSION", "TBC"), B = 500)
-#>     comparison metric difference         lo   hi
-#> 1 FUSION - TBC obj_f1  0.1569311 0.07692308 0.25
+#>     comparison metric difference lo  hi
+#> 1 FUSION - TBC obj_f1  0.1759531  0 0.3
 ```

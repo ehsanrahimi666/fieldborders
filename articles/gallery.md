@@ -10,14 +10,19 @@ delineated by
 [`fb_fields()`](https://ehsanrahimi666.github.io/fieldborders/reference/fb_fields.md)
 with the model’s thresholds. There are no reference fields for these
 boxes, so the maps show how the method behaves, not how accurate it is;
-for accuracy, see
-[`vignette("validation")`](https://ehsanrahimi666.github.io/fieldborders/articles/validation.md).
+for accuracy, see the article [How accurate is
+it?](https://ehsanrahimi666.github.io/fieldborders/articles/validation.md).
 Downloading needs the `rstac` package and an internet connection, so the
 code is not run when the article is built. The figure was produced with
 this code; the script that made it, `data-raw/vignette_gallery.R`, is in
 the source repository.
 
-![](figures/gallery.png)
+![Six true-colour Sentinel-2 images, each of about 1.6 by 1.6 km, with
+the delineated fields outlined in yellow: Poltava Oblast, Ukraine (July
+2024, 17 fields); Pergamino, Argentina (January 2024, 13 fields); East
+Oweinat, Egypt (January 2024, 11 fields); Beauce, France (March 2024, 32
+fields); Haft Tappeh, Khuzestan, Iran (January 2024, 33 fields);
+Ludhiana, Punjab, India (March 2024, 16 fields).](figures/gallery.png)
 
 ``` r
 

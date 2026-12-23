@@ -2,7 +2,9 @@
 
 Downloads the Fields of The World PRUE EfficientNet-B3 model trained on
 CC-BY data (release v3.1), exported to TorchScript so that it runs with
-the R `torch` package without Python. The file (about 54 MB) is cached
+the R `torch` package without Python. The file (about 54 MB) is kept in
+the cache directory of the package
+([`fb_cache_dir()`](https://ehsanrahimi666.github.io/fieldborders/reference/fb_cache_dir.md))
 and verified by its MD5 checksum (SHA-256
 9bd353b83826e84ab7c55173e9399674c778c729bf25075e2ca2d977ea33e876).
 
@@ -10,8 +12,8 @@ and verified by its MD5 checksum (SHA-256
 
 ``` r
 fb_prue_download(
-  dir = tools::R_user_dir("fieldborders", "cache"),
-  url = prue_url,
+  dir = fb_cache_dir(),
+  url = asset_url("prue_b3_ccby_torchscript.pt"),
   overwrite = FALSE
 )
 ```
@@ -20,12 +22,12 @@ fb_prue_download(
 
 - dir:
 
-  Cache directory.
+  Directory of the model file.
 
 - url:
 
-  Download address of the TorchScript file (by default the release asset
-  of the package on GitHub).
+  Download address of the TorchScript file (by default the file in the
+  Zenodo record of the package data).
 
 - overwrite:
 

@@ -42,12 +42,12 @@ table(fb_watershed(e, mk))
 #> 
 #>   1   2 
 #> 200 200 
-# fields of the Washington example: seeds inside fields, flooding of the edge map
-maps <- fb_tbc_maps(fb_example_stack("washington"), fb_model_pretrained())
+# fields of the California example: seeds inside fields, flooding of the edge map
+maps <- fb_tbc_maps(fb_example_stack("california"), fb_model_pretrained())
 E <- terra::as.matrix(maps[["edge"]], wide = TRUE)
 F <- terra::as.matrix(maps[["cropland"]], wide = TRUE)
 seeds <- fb_components(F > 0.7 & E < 0.3)
 ws <- fb_watershed(E, seeds, mask = F > 0.5)
 length(unique(ws[ws > 0]))
-#> [1] 73
+#> [1] 199
 ```

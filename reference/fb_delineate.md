@@ -67,7 +67,7 @@ s <- fb_example_stack("california")
 m <- fb_model_pretrained("california")
 maps <- fb_tbc_maps(s, m)
 fields <- fb_delineate(maps, thresholds = m$thresholds)
-fb_plot_fields(fields, s, date = 7)
+fb_plot_fields(fields, s, date = "2024-07-27")
 
 # thresholds can also be given one by one, and the minimum size as an area
 fields2 <- fb_delineate(maps, t_edge = 0.3, t_field = 0.7, min_area = 5000)

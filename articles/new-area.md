@@ -64,7 +64,8 @@ library(patchwork)
 wrap_plots(lapply(c(2, 4, 6, 7, 8, 10), function(k) fb_plot_rgb(s, date = k)), nrow = 1)
 ```
 
-![](figures/new-area-months.png)
+![Six true-colour Sentinel-2 images of the area near Jovein, from 20
+February to 29 October 2024.](figures/new-area-months.png)
 
 The scene classification that marks clear pixels misses some clouds,
 haze and shadows, and it treats snow as clear (add class 11 to
@@ -103,7 +104,9 @@ res$polygons
 fb_plot_fields(res$fields, s, date = 7, fill_alpha = 0.4)
 ```
 
-![](figures/new-area-fields.png)
+![True-colour image of the area near Jovein with the 16 delineated
+fields filled in colour and outlined in
+yellow.](figures/new-area-fields.png)
 
 Many plots here are smaller than the minimum field size of the
 pretrained models, about 1.1 ha (`m$thresholds$min_area`, in square
@@ -118,7 +121,9 @@ fb_plot_fields(res$fields, s, date = 7, fill_alpha = 0.4, title = "Minimum field
   fb_plot_fields(small, s, date = 7, fill_alpha = 0.4, title = "Minimum field size 0.25 ha")
 ```
 
-![](figures/new-area-min-area.png)
+![The area near Jovein delineated twice: 16 fields with the minimum
+field size of the model, about 1.1 ha, and 85 fields with a minimum
+field size of 0.25 ha.](figures/new-area-min-area.png)
 
 Without reference fields, choose such settings by looking at the result,
 or better, map a few fields by hand and tune the thresholds on them with
@@ -140,7 +145,9 @@ fb_plot_fields(res$fields, s, date = 7, fill_alpha = 0.4, title = "TBC") +
   fb_plot_fields(res2$fields, s, date = 7, fill_alpha = 0.4, title = "TBC + PRUE B3")
 ```
 
-![](figures/new-area-fusion.png)
+![The area near Jovein delineated with TBC alone, 16 fields, and with
+TBC fused with the PRUE B3 model, 24
+fields.](figures/new-area-fusion.png)
 
 With the deep model, 24 fields were delineated instead of 16. It added
 several of the narrow plots, but it also joined plots into one object in
@@ -165,10 +172,10 @@ probabilities inside each field.
   large when using it; TBC works on any size.
 - The pretrained models were fitted in irrigated and dryland agriculture
   of California and Washington. Where reference fields exist, train a
-  local model
-  ([`vignette("training")`](https://ehsanrahimi666.github.io/fieldborders/articles/training.md))
-  and check it on separate tiles
-  ([`vignette("validation")`](https://ehsanrahimi666.github.io/fieldborders/articles/validation.md)).
+  local model (the article [Train a model on your own reference
+  fields](https://ehsanrahimi666.github.io/fieldborders/articles/training.md))
+  and check it on separate tiles (the article [How accurate is
+  it?](https://ehsanrahimi666.github.io/fieldborders/articles/validation.md)).
 - [`fb_s2_monthly()`](https://ehsanrahimi666.github.io/fieldborders/reference/fb_s2_monthly.md)
   accepts an `sf` polygon, a bounding box or a `SpatRaster` whose grid
   is then used as is, for example to match an existing map.

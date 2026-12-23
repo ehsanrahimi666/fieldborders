@@ -45,5 +45,5 @@ f <- fb_example_files("california")
 ref <- fb_reference(sf::st_read(f$fields, quiet = TRUE), s)
 rk <- fb_rank_contrast(s, ref, n_pairs = 1000)
 fb_select_features(rk, k = 5)
-#> [1] "ND(B05,B08)" "ND(B06,B08)" "ND(B04,B08)" "B08"         "ND(B03,B08)"
+#> [1] "B08"         "ND(B05,B08)" "ND(B07,B08)" "ND(B03,B08)" "ND(B04,B08)"
 ```
