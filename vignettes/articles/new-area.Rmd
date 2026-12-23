@@ -61,7 +61,9 @@ library(patchwork)
 wrap_plots(lapply(c(2, 4, 6, 7, 8, 10), function(k) fb_plot_rgb(s, date = k)), nrow = 1)
 ```
 
-![](figures/new-area-months.png)
+```{r, echo = FALSE, eval = TRUE, fig.alt = "Six true-colour Sentinel-2 images of the area near Jovein, from 20 February to 29 October 2024.", out.width = "100%"}
+knitr::include_graphics("figures/new-area-months.png")
+```
 
 The scene classification that marks clear pixels misses some clouds, haze and shadows,
 and it treats snow as clear (add class 11 to `invalid_classes` to change this). If a date
@@ -97,7 +99,9 @@ res$polygons
 fb_plot_fields(res$fields, s, date = 7, fill_alpha = 0.4)
 ```
 
-![](figures/new-area-fields.png){width=70%}
+```{r, echo = FALSE, eval = TRUE, fig.alt = "True-colour image of the area near Jovein with the 16 delineated fields filled in colour and outlined in yellow.", out.width = "70%"}
+knitr::include_graphics("figures/new-area-fields.png")
+```
 
 Many plots here are smaller than the minimum field size of the pretrained models, about
 1.1 ha (`m$thresholds$min_area`, in square metres). A smaller minimum keeps them, but
@@ -110,7 +114,9 @@ fb_plot_fields(res$fields, s, date = 7, fill_alpha = 0.4, title = "Minimum field
   fb_plot_fields(small, s, date = 7, fill_alpha = 0.4, title = "Minimum field size 0.25 ha")
 ```
 
-![](figures/new-area-min-area.png)
+```{r, echo = FALSE, eval = TRUE, fig.alt = "The area near Jovein delineated twice: 16 fields with the minimum field size of the model, about 1.1 ha, and 85 fields with a minimum field size of 0.25 ha.", out.width = "100%"}
+knitr::include_graphics("figures/new-area-min-area.png")
+```
 
 Without reference fields, choose such settings by looking at the result, or better, map
 a few fields by hand and tune the thresholds on them with `fb_tune()`.
@@ -129,7 +135,9 @@ fb_plot_fields(res$fields, s, date = 7, fill_alpha = 0.4, title = "TBC") +
   fb_plot_fields(res2$fields, s, date = 7, fill_alpha = 0.4, title = "TBC + PRUE B3")
 ```
 
-![](figures/new-area-fusion.png)
+```{r, echo = FALSE, eval = TRUE, fig.alt = "The area near Jovein delineated with TBC alone, 16 fields, and with TBC fused with the PRUE B3 model, 24 fields.", out.width = "100%"}
+knitr::include_graphics("figures/new-area-fusion.png")
+```
 
 With the deep model, 24 fields were delineated instead of 16. It added several of the
 narrow plots, but it also joined plots into one object in the centre, and many small plots
